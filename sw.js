@@ -42,6 +42,7 @@ const SITE_FILES = [
   "js/components/Footer.jsx",
   "js/components/Layout.jsx",
   "js/components/AudioButton.jsx",
+  "js/components/InstallBanner.jsx",
   "js/pages/HomePage.jsx",
   "js/pages/GlossaryPage.jsx",
   "js/pages/PracticePage.jsx",

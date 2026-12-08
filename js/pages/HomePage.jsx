@@ -60,6 +60,8 @@ function HomePage() {
         </div>
       </section>
 
+      <InstallBanner />
+
       <section className="section">
         <div className="container">
           <div className="section-head">

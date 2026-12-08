@@ -352,6 +352,65 @@ input:focus-visible,
 .btn-secondary:hover { background: var(--paper-200); }
 
 /* ==========================================================================
+   Install banner (home page) — navy on cream, AAA contrast
+   ========================================================================== */
+
+.install-banner {
+  background: var(--paper-100);
+  border-bottom: 1px solid var(--paper-200);
+  color: var(--ink-900);
+}
+.install-banner .container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.install-text { flex: 1; min-width: 0; }
+.install-text p { margin: 0; color: var(--ink-900); }
+.install-text p + p { margin-top: 0.3rem; }
+
+.install-share-icon {
+  width: 1.4em;
+  height: 1.4em;
+  vertical-align: -0.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.install-btn {
+  min-height: 44px;
+  background: var(--ink-900);
+  color: var(--paper-text);
+}
+.install-btn:hover { background: var(--ink-700); }
+
+.install-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-900);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.install-close:hover { background: var(--paper-200); }
+
+/* Phones: the button gets its own line below the text and the × */
+@media (max-width: 720px) {
+  .install-banner .container { flex-wrap: wrap; }
+  .install-text { flex-basis: calc(100% - 44px - 1rem); }
+  .install-btn { order: 1; width: 100%; justify-content: center; }
+}
+
+/* ==========================================================================
    Sections / Cards
    ========================================================================== */
 

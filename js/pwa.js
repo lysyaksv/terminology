@@ -7,3 +7,20 @@ if ("serviceWorker" in navigator) {
       .catch((err) => console.warn("Offline support unavailable:", err));
   });
 }
+
+/* Keeps the browser's install prompt for InstallBanner.jsx. The browser can
+   offer it before React has started, so it has to be caught here.
+   "mbt-install-change" tells the banner that installPrompt has changed. */
+window.installPrompt = null;
+
+function setInstallPrompt(prompt) {
+  window.installPrompt = prompt;
+  window.dispatchEvent(new Event("mbt-install-change"));
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault(); // we show our own button instead
+  setInstallPrompt(event);
+});
+
+window.addEventListener("appinstalled", () => setInstallPrompt(null));
