@@ -1,22 +1,19 @@
 function HeroSample() {
-  const sample = TERMS.slice(0, 4);
+  // Only short entries here: a sample row is meant to be read at a glance, and
+  // some terms carry long usage notes that make the card hard to scan.
+  const sample = TERMS.filter(
+    (term) => term.en && term.de && term.en.length <= 24 && term.de.length <= 24
+  ).slice(0, 4);
   return (
-    <div style={{ display: "grid", gap: "0.6rem", marginTop: "0.75rem" }}>
+    <div className="hero-sample">
+      <div className="hero-sample-head" aria-hidden="true">
+        <span>EN</span>
+        <span>DE</span>
+      </div>
       {sample.map((term) => (
-        <div
-          key={term.id}
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            gap: "1rem",
-            padding: "0.5rem 0",
-            borderBottom: "1px solid var(--paper-200)",
-            fontFamily: "var(--font-mono)",
-            fontSize: "0.9rem",
-          }}
-        >
-          <span style={{ color: "var(--ink-text)", fontWeight: 700 }}>{term.en}</span>
-          <span style={{ color: "var(--brass-600)", fontWeight: 700 }}>{term.de}</span>
+        <div className="hero-sample-row" key={term.id}>
+          <span className="hero-sample-en">{term.en}</span>
+          <span className="hero-sample-de">{term.de}</span>
         </div>
       ))}
     </div>
@@ -58,9 +55,7 @@ function HomePage() {
           <div className="hero-figure">
             <p className="stage-sub">{t("hero_figure_title")}</p>
             <HeroSample />
-            <p style={{ marginTop: "0.9rem", marginBottom: 0, fontSize: "0.82rem", color: "var(--muted)" }}>
-              {t("hero_figure_sub")}
-            </p>
+            <p className="hero-caption">{t("hero_figure_sub")}</p>
           </div>
         </div>
       </section>

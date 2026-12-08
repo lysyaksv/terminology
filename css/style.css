@@ -15,6 +15,7 @@
   --paper-200: #e6dcc2;    /* borders, dividers */
   --brass-500: #a97a34;    /* primary accent (gilt) */
   --brass-600: #8c631f;    /* accent hover/active */
+  --brass-700: #6b4a10;    /* accent for small text on cream (high contrast) */
   --burgundy-600: #7c2b3b; /* secondary accent — errors, RU tab */
   --forest-600: #3c5f4c;   /* tertiary accent — success, correct answers */
   --ink-text: #221d15;     /* body text on paper */
@@ -255,6 +256,58 @@ input:focus-visible,
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 1.75rem;
+}
+
+/* "Today's set" sample card — sized and coloured to be read at a glance. */
+.hero-figure .stage-sub {
+  color: var(--ink-900);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero-sample {
+  margin-top: 1rem;
+}
+
+.hero-sample-head,
+.hero-sample-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.hero-sample-head {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-900);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink-900);
+}
+
+.hero-sample-row {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--paper-200);
+  align-items: baseline;
+}
+
+.hero-sample-en,
+.hero-sample-de {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero-sample-en { color: var(--ink-900); }
+.hero-sample-de { color: var(--brass-700); }
+
+.hero-caption {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-text);
 }
 
 /* ==========================================================================
