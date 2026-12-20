@@ -105,6 +105,9 @@ const I18N = {
     glossary_empty: "No terms found for this letter yet.",
     glossary_count_label: "terms shown",
     glossary_reveal_hint: "Tap to reveal",
+    textsize_label: "Text size",
+    textsize_normal: "Normal text",
+    textsize_large: "Larger text",
     play_pronunciation: "Play pronunciation",
 
     practice_kicker: "Trainer",
@@ -242,6 +245,9 @@ const I18N = {
     glossary_empty: "Für diesen Buchstaben wurden noch keine Begriffe gefunden.",
     glossary_count_label: "Begriffe angezeigt",
     glossary_reveal_hint: "Antippen zum Aufdecken",
+    textsize_label: "Textgröße",
+    textsize_normal: "Normale Schrift",
+    textsize_large: "Größere Schrift",
     play_pronunciation: "Aussprache abspielen",
 
     practice_kicker: "Trainer",
@@ -379,6 +385,9 @@ const I18N = {
     glossary_empty: "По этой букве пока ничего не найдено.",
     glossary_count_label: "терминов показано",
     glossary_reveal_hint: "Нажмите, чтобы увидеть",
+    textsize_label: "Размер текста",
+    textsize_normal: "Обычный текст",
+    textsize_large: "Крупный текст",
     play_pronunciation: "Воспроизвести произношение",
 
     practice_kicker: "Тренажёр",

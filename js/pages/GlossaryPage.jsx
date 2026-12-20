@@ -51,12 +51,59 @@ function TermRow({ term, sourceLang, otherLangs, expanded, onToggle, audioReady 
       <div className="term-equivalents">
         {otherLangs.map((lang) => (
           <span className={"term-eq" + TextUtils.lengthTierClass(term[lang])} key={lang} lang={lang}>
-            <b>{lang.toUpperCase()}</b> {term[lang] || "—"}
+            <b>{lang.toUpperCase()}</b>{" "}
+            {term[lang] ||
+              (term[lang + "_see"] ? (
+                // twin entry without its own German: a reference, display only
+                <span className="term-see" lang="de">(siehe {term[lang + "_see"]})</span>
+              ) : (
+                "—"
+              ))}
             {term[lang] && <AudioButton id={term.id} lang={lang} ready={audioReady} />}
           </span>
         ))}
       </div>
     </button>
+  );
+}
+
+// Word List text size (A = normal, A+ = about 25% larger), remembered in this
+// browser. Storage can be unavailable (private mode, blocked): then it simply
+// isn't remembered.
+const TEXT_SIZE_KEY = "mbt_wordlist_size";
+
+function readTextSize() {
+  try {
+    return localStorage.getItem(TEXT_SIZE_KEY) === "large" ? "large" : "normal";
+  } catch (e) {
+    return "normal";
+  }
+}
+
+function TextSizeControl({ size, onChange }) {
+  const { t } = useI18n();
+  const options = [
+    { value: "normal", label: "A", title: t("textsize_normal") },
+    { value: "large", label: "A+", title: t("textsize_large") },
+  ];
+  return (
+    <div className="text-size" role="group" aria-label={t("textsize_label")}>
+      <span className="text-size-label" aria-hidden="true">{t("textsize_label")}</span>
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          className="text-size-btn"
+          data-size={o.value}
+          aria-pressed={size === o.value}
+          aria-label={o.title}
+          title={o.title}
+          onClick={() => onChange(o.value)}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -67,6 +114,16 @@ function GlossaryPage() {
   const [sourceLang, setSourceLang] = React.useState(lang);
   const [activeLetter, setActiveLetter] = React.useState(null);
   const [expandedIds, setExpandedIds] = React.useState(() => new Set());
+  const [textSize, setTextSize] = React.useState(readTextSize);
+
+  function changeTextSize(value) {
+    setTextSize(value);
+    try {
+      localStorage.setItem(TEXT_SIZE_KEY, value);
+    } catch (e) {
+      /* not remembered, but still applied */
+    }
+  }
 
   // Mirrors the vanilla site: the Word List's source language follows the
   // interface language until the person picks a different one explicitly.
@@ -138,6 +195,7 @@ function GlossaryPage() {
               <option value="ru">Русский</option>
             </select>
           </div>
+          <TextSizeControl size={textSize} onChange={changeTextSize} />
           <div
             className="field"
             style={{ marginLeft: "auto", alignSelf: "center", fontFamily: "var(--font-mono)", fontSize: "0.85rem", color: "var(--muted)" }}
@@ -155,7 +213,7 @@ function GlossaryPage() {
           />
           <div>
             {terms.length > 0 ? (
-              <div id="glossary-list" className="glossary-list">
+              <div id="glossary-list" className={"glossary-list" + (textSize === "large" ? " text-large" : "")}>
                 <div className="glossary-group">
                   {terms.map((term) => (
                     <TermRow

@@ -10,6 +10,8 @@
      de    — German translation (may include usage notes / references)
      ru    — Russian translation
      core  — true for terms flagged as core/priority in the source lists
+     de_see — optional, only on twin entries without German (483, 774): the German
+              word to look up, shown in the Word List as "(siehe …)". Display only.
 
    A term missing a language (rare) is simply skipped by the app for any
    practice direction or glossary view that needs that language.
@@ -3394,6 +3396,7 @@ const TERMS = [
     "id": 483,
     "en": "Gospel",
     "de": null,
+    "de_see": "Evangelium",
     "ru": "Евангелие",
     "core": true
   },
@@ -5431,6 +5434,7 @@ const TERMS = [
     "id": 774,
     "en": "Passover Lamb",
     "de": null,
+    "de_see": "Passahlamm",
     "ru": "пасхальный Агнец",
     "core": true
   },

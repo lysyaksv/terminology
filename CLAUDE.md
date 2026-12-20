@@ -18,6 +18,14 @@ in 4 categories, pre-generated audio (audio/manifest.json).
   nothing may be clipped, and a short front is never stretched by a long back.
 - Word List: entries are sorted alphabetically within each letter; German Ä/Ö/Ü
   are filed under A/O/U (TextUtils.initialLetter).
+- Word List text size: "A" / "A+" buttons above the list (A+ = about 25% larger term
+  text and translations, Word List only), remembered in localStorage "mbt_wordlist_size".
+  Every localStorage access is wrapped in try/catch, so pages work when storage is blocked.
+- No automatic translation: every page has <html translate="no"> and
+  <meta name="google" content="notranslate">; <html lang> follows the interface language
+  (inline script in each page's head on load, useLangState on every switch). New pages too.
+- Home "Today's set": the term is in the interface language, the other two languages are
+  its translations; the same four short entries in every language (one card height).
 
 ## Data rules (js/data.js, js/phrases-data.js)
 - A term field holds the term only: no Bible references, example sentences, notes
@@ -28,6 +36,9 @@ in 4 categories, pre-generated audio (audio/manifest.json).
   English "(adj.)" / "(n.)" labels.
 - New entry: append it with the next free id. Never renumber: audio files are named by id.
   A language with no translation is null; the app skips it in that language.
+- de_see (optional, only 483 and 774): display-only reference for twin entries without
+  German; the Word List shows "(siehe …)" in the German place. Practice, audio, Phrases
+  and Today's set ignore it.
 - Texts removed in the December 2026 cleanup (before/after of every change) are kept
   outside the repo in ../terminology-notes/removed-notes.js.
 
