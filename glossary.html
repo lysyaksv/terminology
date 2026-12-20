@@ -1,7 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="UTF-8" />
+<meta name="google" content="notranslate" />
+<script>
+  /* Interface language on <html> from the first moment (before the app starts);
+     the app keeps it up to date when the language is switched. */
+  try {
+    var savedLang = localStorage.getItem("mbt_lang");
+    if (savedLang === "en" || savedLang === "de" || savedLang === "ru") document.documentElement.lang = savedLang;
+  } catch (e) {}
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ministry Books Terminology — Word List</title>
 <meta name="description" content="Browse the initial letters of the terminology set, grouped by topic." />

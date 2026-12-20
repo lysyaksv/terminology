@@ -1,19 +1,24 @@
 function HeroSample() {
-  // Only short entries here: a sample row is meant to be read at a glance, and
-  // some terms carry long usage notes that make the card hard to scan.
-  const sample = TERMS.filter(
-    (term) => term.en && term.de && term.en.length <= 24 && term.de.length <= 24
-  ).slice(0, 4);
+  // The term is in the interface language; the other two languages are its
+  // translations (in the DE · EN · RU order of the language switch). The same
+  // four short entries are used in every language, so the card looks the same.
+  const { lang } = useI18n();
+  const cols = [lang, ...["de", "en", "ru"].filter((l) => l !== lang)];
+  const sample = TERMS.filter((term) => cols.every((l) => term[l] && term[l].length <= 10)).slice(0, 4);
   return (
     <div className="hero-sample">
       <div className="hero-sample-head" aria-hidden="true">
-        <span>EN</span>
-        <span>DE</span>
+        {cols.map((l) => (
+          <span key={l}>{l.toUpperCase()}</span>
+        ))}
       </div>
       {sample.map((term) => (
         <div className="hero-sample-row" key={term.id}>
-          <span className="hero-sample-en">{term.en}</span>
-          <span className="hero-sample-de">{term.de}</span>
+          {cols.map((l, i) => (
+            <span key={l} lang={l} data-code={l.toUpperCase()} className={i === 0 ? "hero-sample-term" : "hero-sample-tr"}>
+              {term[l]}
+            </span>
+          ))}
         </div>
       ))}
     </div>

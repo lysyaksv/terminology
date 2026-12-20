@@ -285,8 +285,8 @@ input:focus-visible,
 .hero-sample-head,
 .hero-sample-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 0.75rem;
 }
 
 .hero-sample-head {
@@ -305,16 +305,42 @@ input:focus-visible,
   align-items: baseline;
 }
 
-.hero-sample-en,
-.hero-sample-de {
+.hero-sample-term,
+.hero-sample-tr {
   font-family: var(--font-display);
-  font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.3;
+  min-width: 0;
 }
 
-.hero-sample-en { color: var(--ink-900); }
-.hero-sample-de { color: var(--brass-700); }
+.hero-sample-term { font-size: 1.15rem; color: var(--ink-900); }
+.hero-sample-tr { font-size: 1rem; color: var(--brass-700); }
+
+/* Phones: three columns don't fit, so each row puts the term on its own line
+   and the two translations below it, each with its language code. */
+@media (max-width: 560px) {
+  .hero-sample-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.15rem 0.75rem;
+  }
+  .hero-sample-term { grid-column: 1 / -1; }
+  .hero-sample-tr { font-size: 0.95rem; }
+  .hero-sample-tr::before {
+    content: attr(data-code);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--muted-strong);
+    margin-right: 0.35rem;
+  }
+  .hero-sample-head span:not(:first-child) { display: none; }
+  /* the caption gets two lines in every language, so the card has one height */
+  .hero-caption { line-height: 1.55; min-height: 3.1em; }
+}
+
+@media (max-width: 360px) {
+  .hero-sample-row { grid-template-columns: 1fr; }
+}
 
 .hero-caption {
   margin: 1rem 0 0;
@@ -734,6 +760,60 @@ select, input[type="text"] {
 
 .term-eq.len-lg { font-size: 1.05rem; }
 .term-eq.len-xl { font-size: 1rem; line-height: 1.5; }
+
+/* "(siehe …)": reference in the German place of a twin entry (Word List only) */
+.term-see {
+  font-size: 0.9em;
+  font-style: italic;
+  color: var(--muted-strong);
+}
+
+/* A+ : the same rows, about 25% larger (term text and translations only) */
+.glossary-list.text-large .term-row .term-source { font-size: 1.525rem; }
+.glossary-list.text-large .term-row .term-source.len-md { font-size: 1.45rem; }
+.glossary-list.text-large .term-row .term-source.len-lg { font-size: 1.375rem; }
+.glossary-list.text-large .term-row .term-source.len-xl { font-size: 1.3rem; }
+.glossary-list.text-large .term-eq { font-size: 1.375rem; }
+.glossary-list.text-large .term-eq.len-lg { font-size: 1.31rem; }
+.glossary-list.text-large .term-eq.len-xl { font-size: 1.25rem; }
+
+/* Text size control above the Word List */
+.text-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.text-size-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted-strong);
+  margin-right: 0.2rem;
+}
+
+.text-size-btn {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 2px solid var(--ink-900);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.text-size-btn[data-size="large"] { font-size: 1.25rem; }
+.text-size-btn:hover { background: var(--paper-100); }
+.text-size-btn[aria-pressed="true"] { background: var(--ink-900); color: #fff; }
+
+.text-size-btn:focus-visible {
+  outline: 3px solid var(--brass-500);
+  outline-offset: 2px;
+}
 
 .audio-btn {
   display: inline-flex;

@@ -10,12 +10,23 @@ const LangContext = React.createContext(null);
 // sync. Call once at the top of the page tree; expose via LangContext so
 // any component can read {lang, setLang, t} with useI18n().
 function useLangState() {
-  const [lang, setLangState] = React.useState(
-    () => localStorage.getItem("mbt_lang") || "en"
-  );
+  // Storage can be unavailable (private mode, blocked): then the choice just
+  // isn't remembered, and the page still works.
+  const [lang, setLangState] = React.useState(() => {
+    try {
+      const saved = localStorage.getItem("mbt_lang");
+      return saved === "de" || saved === "ru" ? saved : "en";
+    } catch (e) {
+      return "en";
+    }
+  });
 
   const setLang = React.useCallback((l) => {
-    localStorage.setItem("mbt_lang", l);
+    try {
+      localStorage.setItem("mbt_lang", l);
+    } catch (e) {
+      /* not remembered */
+    }
     setLangState(l);
   }, []);
 
