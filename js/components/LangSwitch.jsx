@@ -1,5 +1,7 @@
 function LangSwitch({ lang, setLang }) {
-  const langs = ["en", "de", "ru"];
+  // Display order and labels only; the stored values stay "en", "de", "ru".
+  const langs = ["de", "en", "ru"];
+  const labels = { de: "DE", en: "ENG", ru: "RU" };
   return (
     <div className="lang-switch" role="group" aria-label="Interface language">
       {langs.map((l) => (
@@ -10,7 +12,7 @@ function LangSwitch({ lang, setLang }) {
           aria-pressed={l === lang ? "true" : "false"}
           onClick={() => setLang(l)}
         >
-          {l.toUpperCase()}
+          {labels[l]}
         </button>
       ))}
     </div>

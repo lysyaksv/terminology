@@ -2,7 +2,7 @@
    Ministry Books Terminology — Data
    --------------------------------------------------------------------------
    Live terminology set (English base, German + Russian translations).
-   1,277 entries. This content is for use on this site only.
+   1,278 entries. This content is for use on this site only.
 
    Fields per entry:
      id    — stable numeric id
@@ -40,7 +40,7 @@ const TERMS = [
   {
     "id": 4,
     "en": "abolish, to",
-    "de": "abschaffen, außer Kraft setzen (Eph. 2:15),  aufheben (Mt. 27:51--die Trennung zw. Gott und Mensch aufgehoben",
+    "de": "abschaffen, außer Kraft setzen, aufheben",
     "ru": "упразднять",
     "core": false
   },
@@ -54,7 +54,7 @@ const TERMS = [
   {
     "id": 6,
     "en": "abomination (of desolation)",
-    "de": "Gräuel (der Verwüstung) Mt. 24:15, Mk. 13:14",
+    "de": "Gräuel (der Verwüstung)",
     "ru": "мерзость (опустошения)",
     "core": false
   },
@@ -62,7 +62,7 @@ const TERMS = [
     "id": 7,
     "en": "absolute",
     "de": "absolut für den Herrn, völlig für den Herrn",
-    "ru": "полный, совершенный, безусловный, бесповоротный, беззаветный, бескомромиссный",
+    "ru": "полный, совершенный, безусловный, бесповоротный, беззаветный, бескомпромиссный",
     "core": false
   },
   {
@@ -75,7 +75,7 @@ const TERMS = [
   {
     "id": 9,
     "en": "abundance",
-    "de": "to have abundance: Überfluss (haben), abundance: überströmende Fülle (Röm. 5:17, 2.Kor. 8:2), abundance of grace: überströmende Fülle der Gnade",
+    "de": "Überfluss (haben), überströmende Fülle",
     "ru": "обилие",
     "core": true
   },
@@ -110,7 +110,7 @@ const TERMS = [
   {
     "id": 14,
     "en": "accomplishment",
-    "de": "Errungenschaften, all that has been accomplished: das, was vollbracht worden ist, das Vollbringen (1.Pet. 1:17 fn 3)",
+    "de": "Errungenschaften, das, was vollbracht worden ist, das Vollbringen",
     "ru": "свершение",
     "core": true
   },
@@ -138,7 +138,7 @@ const TERMS = [
   {
     "id": 18,
     "en": "actuality",
-    "de": "Wirklichkeit, actuality of the universal church: die konkrete Verwirklichung der universalen Gemeinde",
+    "de": "Wirklichkeit",
     "ru": "действительность",
     "core": false
   },
@@ -187,7 +187,7 @@ const TERMS = [
   {
     "id": 25,
     "en": "adultery (do not confuse with fornication)",
-    "de": "to commit adultery: Ehebruch (begehen), die Ehe brechen",
+    "de": "Ehebruch (begehen), die Ehe brechen",
     "ru": "прелюбодеяние",
     "core": true
   },
@@ -215,7 +215,7 @@ const TERMS = [
   {
     "id": 29,
     "en": "affliction",
-    "de": "Bedrängnis (afflict: bedrücken)",
+    "de": "Bedrängnis",
     "ru": "скорбь",
     "core": false
   },
@@ -313,7 +313,7 @@ const TERMS = [
   {
     "id": 43,
     "en": "allot, to",
-    "de": "(durch das Los) zuteilen, allotted portion: zugeloster Anteil",
+    "de": "(durch das Los) zuteilen",
     "ru": "выделить, дать в удел",
     "core": false
   },
@@ -341,7 +341,7 @@ const TERMS = [
   {
     "id": 47,
     "en": "altar of burnt offering",
-    "de": "Brandopferaltar, altar of incense: der Räucheraltar",
+    "de": "Brandopferaltar",
     "ru": "жертвенник всесожжения",
     "core": true
   },
@@ -377,7 +377,7 @@ const TERMS = [
     "id": 52,
     "en": "anointing",
     "de": "Salbung",
-    "ru": "помазание (ударение на втором слоге)",
+    "ru": "помазание",
     "core": true
   },
   {
@@ -405,13 +405,13 @@ const TERMS = [
     "id": 56,
     "en": "antecedent",
     "de": "vorhergehend, früher als",
-    "ru": "(существительное, заменённое местоимением, например: The antecedent of \"which\" in Eph. 6:17 is the Spirit -- Слово \"который\" в Эф. 6:17 относится к Духу)",
+    "ru": "(существительное, заменённое местоимением)",
     "core": false
   },
   {
     "id": 57,
     "en": "anxiety",
-    "de": "Sorge, anxiety of the age: die Sorge des Zeitalters (Mt. 13:22), casting all your anxiety on Him: all eure Sorgen werft auf Ihn (1.Petr. 5:7)",
+    "de": "Sorge",
     "ru": "беспокойство, тревога",
     "core": false
   },
@@ -558,7 +558,7 @@ const TERMS = [
   {
     "id": 78,
     "en": "assurance of salvation",
-    "de": "(full: völlige) Glaubensgewissheit",
+    "de": "(völlige) Glaubensgewissheit",
     "ru": "уверенность в спасении",
     "core": true
   },
@@ -929,7 +929,7 @@ const TERMS = [
   {
     "id": 131,
     "en": "brass",
-    "de": null,
+    "de": "ehern",
     "ru": "бронзовый",
     "core": true
   },
@@ -957,7 +957,7 @@ const TERMS = [
   {
     "id": 135,
     "en": "breaking of the outer man",
-    "de": "der zerbruch des äußeren Menschen",
+    "de": "der Zerbruch des äußeren Menschen",
     "ru": "сокрушение внешнего человека",
     "core": true
   },
@@ -965,7 +965,7 @@ const TERMS = [
     "id": 136,
     "en": "Brethren",
     "de": "die \"Brüder\"",
-    "ru": "Братия (мн.ч.) род., вин. падежи - Братий",
+    "ru": "Братия",
     "core": false
   },
   {
@@ -1076,7 +1076,7 @@ const TERMS = [
   {
     "id": 152,
     "en": "calling",
-    "de": "(Gods calling?) Gottes Berufung",
+    "de": "Gottes Berufung",
     "ru": "призывание, призвание",
     "core": true
   },
@@ -1196,7 +1196,7 @@ const TERMS = [
     "id": 169,
     "en": "child of God",
     "de": "Gottes Kind",
-    "ru": "один из детей Божьих (дитя Божье -- только в им. падеже)",
+    "ru": "один из детей Божьих",
     "core": true
   },
   {
@@ -1279,7 +1279,7 @@ const TERMS = [
   {
     "id": 181,
     "en": "clothed with the Spirit, to be",
-    "de": "mit dem Geist anetan, bekleidet sein",
+    "de": "mit dem Geist angetan, bekleidet sein",
     "ru": "облекаться Духом",
     "core": false
   },
@@ -1329,7 +1329,7 @@ const TERMS = [
     "id": 188,
     "en": "Comforter",
     "de": "der Tröster",
-    "ru": "Утешитель (ударение на \"и\")",
+    "ru": "Утешитель",
     "core": true
   },
   {
@@ -1391,21 +1391,21 @@ const TERMS = [
   {
     "id": 197,
     "en": "companion",
-    "de": "Gefährter",
+    "de": "Gefährte",
     "ru": "товарищ",
     "core": true
   },
   {
     "id": 198,
     "en": "complete God and perfect man",
-    "de": "der vollständige Gott un der vollkommene Mensch",
+    "de": "der vollständige Gott und der vollkommene Mensch",
     "ru": "полный Бог и совершенный человек",
     "core": false
   },
   {
     "id": 199,
     "en": "completing ministry",
-    "de": "der vervollständigede Dienst",
+    "de": "der vervollständigende Dienst",
     "ru": "завершающее служение",
     "core": false
   },
@@ -1509,7 +1509,7 @@ const TERMS = [
   },
   {
     "id": 214,
-    "en": "conscience, c. witout/ void of offense",
+    "en": "conscience, c. without/ void of offense",
     "de": "Gewissen ohne Anstoß",
     "ru": "совесть, совесть без преткновения",
     "core": true
@@ -1517,7 +1517,7 @@ const TERMS = [
   {
     "id": 215,
     "en": "consciousness",
-    "de": "Bewustsein",
+    "de": "Bewusstsein",
     "ru": "сознание, осознание",
     "core": true
   },
@@ -1573,8 +1573,8 @@ const TERMS = [
   {
     "id": 223,
     "en": "constitution of the kingdom",
-    "de": "Herbeiführung, Einführung, Errichtung des Köngreichs",
-    "ru": "конституция царства (Мф. 5-7)",
+    "de": "Herbeiführung, Einführung, Errichtung des Königreichs",
+    "ru": "конституция царства",
     "core": true
   },
   {
@@ -1616,7 +1616,7 @@ const TERMS = [
     "id": 229,
     "en": "contact people, to",
     "de": "mit Menschen Verbindung aufnehmen, sich an Menschen wenden, mit Menschen Kontakt aufnehmen",
-    "ru": "контактировать, устанавливать (или поддерживать)  контакты с людьми",
+    "ru": "контактировать, устанавливать (или поддерживать) контакты с людьми",
     "core": false
   },
   {
@@ -1720,7 +1720,7 @@ const TERMS = [
   {
     "id": 244,
     "en": "corrupt",
-    "de": null,
+    "de": "verdorben",
     "ru": "растленный",
     "core": false
   },
@@ -1867,7 +1867,7 @@ const TERMS = [
   {
     "id": 265,
     "en": "crystallization-study",
-    "de": "Kristalisationstudium",
+    "de": "Kristallisationsstudium",
     "ru": "изучение-кристаллизация",
     "core": false
   },
@@ -1917,7 +1917,7 @@ const TERMS = [
     "id": 272,
     "en": "dealing",
     "de": "Behandlung",
-    "ru": "работа, отношение, взаимодействие,  действие, воздействие",
+    "ru": "работа, отношение, взаимодействие, действие, воздействие",
     "core": true
   },
   {
@@ -1951,7 +1951,7 @@ const TERMS = [
   {
     "id": 277,
     "en": "defeat; to defeat",
-    "de": "Niederlage; besigen",
+    "de": "Niederlage; besiegen",
     "ru": "поражение, наносить поражение, побеждать",
     "core": false
   },
@@ -1972,7 +1972,7 @@ const TERMS = [
   {
     "id": 280,
     "en": "defile, to",
-    "de": "befelcken",
+    "de": "beflecken",
     "ru": "осквернять",
     "core": true
   },
@@ -2000,7 +2000,7 @@ const TERMS = [
   {
     "id": 284,
     "en": "deliver, to",
-    "de": "befreien,, freisetzen; überbringen, übergeben, ausliefern",
+    "de": "befreien, freisetzen; überbringen, übergeben, ausliefern",
     "ru": "избавлять",
     "core": false
   },
@@ -2097,7 +2097,7 @@ const TERMS = [
   },
   {
     "id": 298,
-    "en": "digest to; also see: assimilate",
+    "en": "digest, to",
     "de": "verdauen, (Nahrung)",
     "ru": "переваривать",
     "core": false
@@ -2119,14 +2119,14 @@ const TERMS = [
   {
     "id": 301,
     "en": "discern, to",
-    "de": "wahrnehmen, erkennen, feststellen, unterscheiden könnn",
+    "de": "wahrnehmen, erkennen, feststellen, unterscheiden können",
     "ru": "различать, распознавать, замечать, отличать",
     "core": false
   },
   {
     "id": 302,
     "en": "discernment",
-    "de": "Untescheidung, Einsicht, Wahrnehmung",
+    "de": "Unterscheidung, Einsicht, Wahrnehmung",
     "ru": "проницательность, умение распознавать",
     "core": false
   },
@@ -2356,7 +2356,7 @@ const TERMS = [
   },
   {
     "id": 335,
-    "en": "dwelling (place); also see: abode",
+    "en": "dwelling (place)",
     "de": "Wohnstätte",
     "ru": "жилище",
     "core": true
@@ -2420,7 +2420,7 @@ const TERMS = [
   {
     "id": 344,
     "en": "edify, to",
-    "de": "erbauen, (inward) innerlich bereichern",
+    "de": "erbauen, innerlich bereichern",
     "ru": "назидать",
     "core": true
   },
@@ -2581,7 +2581,7 @@ const TERMS = [
   {
     "id": 367,
     "en": "essential Spirit",
-    "de": "der esentielle Geist",
+    "de": "der essentielle Geist",
     "ru": "сущностный Дух",
     "core": true
   },
@@ -2917,7 +2917,7 @@ const TERMS = [
   {
     "id": 415,
     "en": "firstfruits",
-    "de": "Erstgeborene",
+    "de": "Erstlingsfrucht",
     "ru": "начаток",
     "core": true
   },
@@ -3001,7 +3001,7 @@ const TERMS = [
   {
     "id": 427,
     "en": "foreordain, to",
-    "de": "vorhrbestimmen",
+    "de": "vorherbestimmen",
     "ru": "предназначить",
     "core": false
   },
@@ -3065,7 +3065,7 @@ const TERMS = [
     "id": 436,
     "en": "fragrance",
     "de": "Wohlgeruch",
-    "ru": "благовоние, благовоние",
+    "ru": "благовоние",
     "core": true
   },
   {
@@ -3078,7 +3078,7 @@ const TERMS = [
   {
     "id": 438,
     "en": "full grown",
-    "de": "gereiften Mann (Eph. 4:13), Gereiften (1.Kor. 2:6)",
+    "de": "gereiften Mann, Gereiften",
     "ru": "взрослый",
     "core": true
   },
@@ -3134,7 +3134,7 @@ const TERMS = [
   {
     "id": 446,
     "en": "full-timer",
-    "de": "vollzeitiger Diener (?)",
+    "de": "vollzeitiger Diener",
     "ru": "полновременный служащий",
     "core": true
   },
@@ -3148,7 +3148,7 @@ const TERMS = [
   {
     "id": 448,
     "en": "function; to function",
-    "de": "Fuktion; die funktion ausüben",
+    "de": "Funktion; die Funktion ausüben",
     "ru": "функция, функционировать",
     "core": true
   },
@@ -3176,14 +3176,14 @@ const TERMS = [
   {
     "id": 452,
     "en": "general",
-    "de": "allgemein",
+    "de": "General",
     "ru": "полководец, военачальник",
     "core": true
   },
   {
     "id": 453,
     "en": "Gentile believers",
-    "de": "heidnische Gläubige (?)",
+    "de": "heidnische Gläubige",
     "ru": "верующие из язычников",
     "core": true
   },
@@ -3210,15 +3210,15 @@ const TERMS = [
   },
   {
     "id": 457,
-    "en": "genuine; also see: real, true",
-    "de": "echt, oder: wirklich, wahr",
+    "en": "genuine",
+    "de": "echt, wirklich, wahr",
     "ru": "подлинный",
     "core": false
   },
   {
     "id": 458,
-    "en": "genuine; also see: sincere",
-    "de": "echt, oder: aufrichtig",
+    "en": "genuine",
+    "de": "echt, aufrichtig",
     "ru": "искренний",
     "core": false
   },
@@ -3253,7 +3253,7 @@ const TERMS = [
   {
     "id": 463,
     "en": "give ground to the enemy, to",
-    "de": "dem Feind gegnüber an Boden verlieren",
+    "de": "dem Feind gegenüber an Boden verlieren",
     "ru": "давать врагу основание (место, повод)",
     "core": false
   },
@@ -3308,7 +3308,7 @@ const TERMS = [
   },
   {
     "id": 471,
-    "en": "God (в обращении)",
+    "en": "God",
     "de": "Gott",
     "ru": "Боже",
     "core": false
@@ -3421,7 +3421,7 @@ const TERMS = [
   {
     "id": 487,
     "en": "governmental dealing",
-    "de": "Behnandlung der Regierung gemäß",
+    "de": "Behandlung der Regierung gemäß",
     "ru": "правительственные меры",
     "core": false
   },
@@ -3442,14 +3442,14 @@ const TERMS = [
   {
     "id": 490,
     "en": "graft, to",
-    "de": "aufpropfen",
+    "de": "aufpfropfen",
     "ru": "прививать",
     "core": true
   },
   {
     "id": 491,
     "en": "grafting",
-    "de": "Propfn, Aufpropfen",
+    "de": "Pfropfen, Aufpfropfen",
     "ru": "прививание",
     "core": true
   },
@@ -3499,14 +3499,14 @@ const TERMS = [
     "id": 498,
     "en": "habitual",
     "de": "gewöhnlich",
-    "ru": "привычно, -ый",
+    "ru": "привычно, привычный",
     "core": false
   },
   {
     "id": 499,
     "en": "Hades",
     "de": "Hades",
-    "ru": "ад (предл. п.-- в аде, не в аду)",
+    "ru": "ад",
     "core": true
   },
   {
@@ -3527,7 +3527,7 @@ const TERMS = [
     "id": 502,
     "en": "Head",
     "de": "Haupt",
-    "ru": "Глава (муж. род)",
+    "ru": "Глава",
     "core": true
   },
   {
@@ -3624,7 +3624,7 @@ const TERMS = [
   {
     "id": 516,
     "en": "herd and flock",
-    "de": "Herde (both words share the same meaning)",
+    "de": "Herde",
     "ru": "крупный и мелкий скот",
     "core": false
   },
@@ -3645,7 +3645,7 @@ const TERMS = [
   {
     "id": 519,
     "en": "high peak of the divine revelation",
-    "de": "der Hohe Gipfel der göttlichen Ökonomie",
+    "de": "der höchste Gipfel der göttlichen Offenbarung",
     "ru": "вершина божественного откровения",
     "core": true
   },
@@ -4037,8 +4037,8 @@ const TERMS = [
   {
     "id": 575,
     "en": "indwelling",
-    "de": "Innewohnen, das innewohnend",
-    "ru": "обитающий в к\\л",
+    "de": "Innewohnen; innewohnend",
+    "ru": "обитающий в к/л",
     "core": true
   },
   {
@@ -4171,7 +4171,7 @@ const TERMS = [
     "id": 594,
     "en": "Jehovah",
     "de": "Jehovah",
-    "ru": "Господь, Иегова (когда задействовано значение имени -- Сущий)",
+    "ru": "Иегова",
     "core": true
   },
   {
@@ -4198,7 +4198,7 @@ const TERMS = [
   {
     "id": 598,
     "en": "Judaism",
-    "de": "Judaismus, Judetum",
+    "de": "Judaismus, Judentum",
     "ru": "иудаизм",
     "core": false
   },
@@ -4275,7 +4275,7 @@ const TERMS = [
   {
     "id": 609,
     "en": "kingdom reward",
-    "de": "dieBelohnung des Königreichs",
+    "de": "die Belohnung des Königreichs",
     "ru": "награда царства",
     "core": false
   },
@@ -4330,8 +4330,8 @@ const TERMS = [
   },
   {
     "id": 617,
-    "en": "lawyer (Библ.)",
-    "de": "Rechtsanwalt",
+    "en": "lawyer",
+    "de": "Gesetzeskundiger",
     "ru": "законник",
     "core": true
   },
@@ -4352,7 +4352,7 @@ const TERMS = [
   {
     "id": 620,
     "en": "leader",
-    "de": "(?)",
+    "de": null,
     "ru": "руководитель, вождь",
     "core": false
   },
@@ -4401,7 +4401,7 @@ const TERMS = [
   {
     "id": 627,
     "en": "leprosy",
-    "de": "leprosy",
+    "de": "Aussatz",
     "ru": "проказа",
     "core": false
   },
@@ -4485,7 +4485,7 @@ const TERMS = [
   {
     "id": 639,
     "en": "local saints",
-    "de": "die örtlichen Geschwister (it is not used very commonly; maybe: die Geschwister in der örtlichen Gemeinde)",
+    "de": "die örtlichen Geschwister",
     "ru": "местные святые",
     "core": true
   },
@@ -4563,7 +4563,7 @@ const TERMS = [
     "id": 650,
     "en": "Lord's...",
     "de": "des Herrn",
-    "ru": "в именит. п. -- Господень (архаич. форма), ост. п.-- Господнего (совр. форма)",
+    "ru": "Господень",
     "core": false
   },
   {
@@ -4674,7 +4674,7 @@ const TERMS = [
   {
     "id": 666,
     "en": "mark of God's economy",
-    "de": "das ziel der Ökonomie Gottes",
+    "de": "das Ziel der Ökonomie Gottes",
     "ru": "суть Божьего домостроительства",
     "core": false
   },
@@ -4730,8 +4730,8 @@ const TERMS = [
   {
     "id": 674,
     "en": "mean business (with the Lord), to",
-    "de": "es mit dem Herrn ersnt meinen",
-    "ru": "быть серьезно настроенным по отношению к  Господу",
+    "de": "es mit dem Herrn ernst meinen",
+    "ru": "быть серьезно настроенным по отношению к Господу",
     "core": false
   },
   {
@@ -4744,7 +4744,7 @@ const TERMS = [
   {
     "id": 676,
     "en": "meditate, to",
-    "de": "nachsinnen, nachdenken, grübeln, meditieren (Josua 1:8 Keep this Book of the Law always on your lips; meditate on it day and night,...\nJosua 1:8 Dieses Buch des Gesetzes soll nicht von deinem Mund weichen, und du sollst Tag und Nacht darüber nachsinnen,...\nPsalm 119:15 I meditate on your precepts and consider your ways.\nPsalm 119:15 Deine Vorschriften will ich bedenken und beachten deine Pfade.\nPsalm 1:2 2 but whose delight is in the law of the LORD, and who meditates on his law day and night.\nPsalm 1:2 sondern seine Lust hat am Gesetz des HERRN und über sein Gesetz sinnt Tag und Nacht!",
+    "de": "nachsinnen, nachdenken, grübeln, meditieren",
     "ru": "размышлять",
     "core": false
   },
@@ -4764,7 +4764,7 @@ const TERMS = [
   },
   {
     "id": 679,
-    "en": "meeting; also see: assembly",
+    "en": "meeting",
     "de": "Versammlung, Zusammenkunft",
     "ru": "собрание",
     "core": true
@@ -4786,7 +4786,7 @@ const TERMS = [
   {
     "id": 682,
     "en": "mending ministry",
-    "de": "der flickende Diesnt",
+    "de": "der flickende Dienst",
     "ru": "\"латающее\" служение",
     "core": false
   },
@@ -4955,7 +4955,7 @@ const TERMS = [
     "id": 706,
     "en": "nation",
     "de": "Nation",
-    "ru": "народ, государство, племя (если в одном контексте с people)",
+    "ru": "народ, государство, племя",
     "core": false
   },
   {
@@ -5017,7 +5017,7 @@ const TERMS = [
   {
     "id": 715,
     "en": "obedience",
-    "de": "gehorsam",
+    "de": "Gehorsam",
     "ru": "послушание",
     "core": true
   },
@@ -5045,7 +5045,7 @@ const TERMS = [
   {
     "id": 719,
     "en": "obtain, to",
-    "de": "newly saved and newly baptized",
+    "de": "erlangen",
     "ru": "(при)обретать",
     "core": true
   },
@@ -5108,7 +5108,7 @@ const TERMS = [
   {
     "id": 728,
     "en": "omnipotent",
-    "de": "allmächtog",
+    "de": "allmächtig",
     "ru": "всемогущий",
     "core": true
   },
@@ -5191,7 +5191,7 @@ const TERMS = [
   },
   {
     "id": 740,
-    "en": "ordained, (God о.way)",
+    "en": "ordained, (God o.way)",
     "de": "der von Gott verordnete Weg",
     "ru": "предписанный Богом путь",
     "core": true
@@ -5220,7 +5220,7 @@ const TERMS = [
   {
     "id": 744,
     "en": "originator",
-    "de": "newly saved and newly baptized",
+    "de": "Urheber, Begründer",
     "ru": "основоположник",
     "core": false
   },
@@ -5325,7 +5325,7 @@ const TERMS = [
   {
     "id": 759,
     "en": "oversight",
-    "de": "Audsicht",
+    "de": "Aufsicht",
     "ru": "блюстительство, присмотр",
     "core": false
   },
@@ -5528,14 +5528,14 @@ const TERMS = [
   {
     "id": 788,
     "en": "perfecting training",
-    "de": "ein Training der Zurüstung (?)",
+    "de": "ein Training der Zurüstung",
     "ru": "обучение-совершенствование",
     "core": false
   },
   {
     "id": 789,
     "en": "perish, to",
-    "de": "verderben, untergehen, umkommen, zugrundegehen, verlorgen gehen",
+    "de": "verderben, untergehen, umkommen, zugrundegehen, verloren gehen",
     "ru": "погибнуть",
     "core": false
   },
@@ -5710,7 +5710,7 @@ const TERMS = [
   {
     "id": 814,
     "en": "positional",
-    "de": "der Poition, der Stellung nach",
+    "de": "der Position, der Stellung nach",
     "ru": "по положению",
     "core": true
   },
@@ -5738,7 +5738,7 @@ const TERMS = [
   {
     "id": 818,
     "en": "power",
-    "de": "kraft, Macht",
+    "de": "Kraft, Macht",
     "ru": "сила, мощь, могущество",
     "core": false
   },
@@ -5752,7 +5752,7 @@ const TERMS = [
   {
     "id": 820,
     "en": "practicality",
-    "de": "pratische Anwendung",
+    "de": "praktische Anwendung",
     "ru": "практичность",
     "core": false
   },
@@ -5857,7 +5857,7 @@ const TERMS = [
   {
     "id": 835,
     "en": "prediction",
-    "de": "Vorhersage, Vraussage",
+    "de": "Vorhersage, Voraussage",
     "ru": "предсказание",
     "core": false
   },
@@ -5871,14 +5871,14 @@ const TERMS = [
   {
     "id": 837,
     "en": "prefigure, to",
-    "de": "im Coraus bildlich darstellen",
+    "de": "im Voraus bildlich darstellen",
     "ru": "предызображать",
     "core": true
   },
   {
     "id": 838,
     "en": "Presbyterian",
-    "de": "presbyterianisch; Persbyterianer",
+    "de": "presbyterianisch; Presbyterianer",
     "ru": "пресвитерианский, пресвитерианин",
     "core": false
   },
@@ -5914,7 +5914,7 @@ const TERMS = [
     "id": 843,
     "en": "prevail, to",
     "de": "vorherrschen, überwiegen, die Oberhand gewinnen; den Sieg davontragen",
-    "ru": "побеждать, торжествовать,",
+    "ru": "побеждать, торжествовать",
     "core": false
   },
   {
@@ -5983,7 +5983,7 @@ const TERMS = [
   {
     "id": 853,
     "en": "processed Triune God",
-    "de": "der verarbeitete Dreieine Gott (fast immer passend) der durch einen Prozess gegangene Dreieine Gott (auch zulässig)",
+    "de": "der verarbeitete Dreieine Gott",
     "ru": "приготовленный Триединый Бог",
     "core": true
   },
@@ -6130,21 +6130,21 @@ const TERMS = [
   {
     "id": 874,
     "en": "Protestantism",
-    "de": "Protestantism",
+    "de": "Protestantismus",
     "ru": "протестантизм",
     "core": false
   },
   {
     "id": 875,
     "en": "prototype",
-    "de": "Prototype",
+    "de": "Prototyp",
     "ru": "опытный образец",
     "core": false
   },
   {
     "id": 876,
     "en": "prove",
-    "de": "beweisen, belegen",
+    "de": "prüfen",
     "ru": "проверять",
     "core": false
   },
@@ -6227,7 +6227,7 @@ const TERMS = [
   },
   {
     "id": 888,
-    "en": "purge, to; also see: cleanse, to",
+    "en": "purge, to",
     "de": "reinigen, läutern",
     "ru": "очищать (от примесей), вычищать",
     "core": false
@@ -6241,7 +6241,7 @@ const TERMS = [
   },
   {
     "id": 890,
-    "en": "purify; to; also see: cleanse, to",
+    "en": "purify, to",
     "de": "reinigen",
     "ru": "очищать (от примесей), вычищать",
     "core": false
@@ -6291,7 +6291,7 @@ const TERMS = [
   {
     "id": 897,
     "en": "qualify, to",
-    "de": "qualifiziert, geeignet, befähigt,",
+    "de": "qualifiziert, geeignet, befähigt",
     "ru": "придавать необходимое качество, давать право",
     "core": true
   },
@@ -6325,8 +6325,8 @@ const TERMS = [
   },
   {
     "id": 902,
-    "en": "raise up (churches,M.Luther,Brother Nee)",
-    "de": "Gemeinden aufrichten, gründen; (M. Luther, Bruder Nee)",
+    "en": "raise up (churches)",
+    "de": "Gemeinden aufrichten, gründen",
     "ru": "воздвигать",
     "core": false
   },
@@ -6348,7 +6348,7 @@ const TERMS = [
     "id": 905,
     "en": "rapture",
     "de": "Entrückung",
-    "ru": "восхищение [ударение на втором слоге]",
+    "ru": "восхищение",
     "core": true
   },
   {
@@ -6369,7 +6369,7 @@ const TERMS = [
     "id": 908,
     "en": "real, in a very real sense",
     "de": "Im wahrsten Sinne des Wortes",
-    "ru": "в полном/прямом смысле этого слова/ можно без преучеличения сказать, что…",
+    "ru": "в полном/прямом смысле этого слова",
     "core": false
   },
   {
@@ -6383,7 +6383,7 @@ const TERMS = [
     "id": 910,
     "en": "realization",
     "de": "Verwirklichung, Vergegenwärtigung, Erkenntnis",
-    "ru": "реализация, осознание,  понимание",
+    "ru": "реализация, осознание, понимание",
     "core": true
   },
   {
@@ -6397,7 +6397,7 @@ const TERMS = [
     "id": 912,
     "en": "realize, to",
     "de": "erkennen, erfassen, begreifen, verwirklichen, sich vergegenwärtigen, wahrnehmen, sich bewusst sein, sich im Klaren sein, verstehen",
-    "ru": "осознавать, понимать,",
+    "ru": "осознавать, понимать",
     "core": false
   },
   {
@@ -6459,7 +6459,7 @@ const TERMS = [
   {
     "id": 921,
     "en": "reckon oneself dead, to",
-    "de": "dich für tot halten",
+    "de": "sich für tot halten",
     "ru": "считать себя мертвым",
     "core": false
   },
@@ -6473,7 +6473,7 @@ const TERMS = [
   {
     "id": 923,
     "en": "reconcile (two matters), to",
-    "de": "(zwei Dinge) miteinaner in Einklang bringen",
+    "de": "(zwei Dinge) miteinander in Einklang bringen",
     "ru": "согласовать, примирить",
     "core": false
   },
@@ -6501,7 +6501,7 @@ const TERMS = [
   {
     "id": 927,
     "en": "record; to record",
-    "de": "Bericht, Aufzeichnung, Niederschrift; berichten, aufreichnen, niederschreiben",
+    "de": "Bericht, Aufzeichnung, Niederschrift; berichten, aufzeichnen, niederschreiben",
     "ru": "повествование, запись, повествовать, записывать, излагать",
     "core": false
   },
@@ -6592,7 +6592,7 @@ const TERMS = [
   {
     "id": 940,
     "en": "regulation",
-    "de": "Regelung, Verfügnung, Satzung, Vorschrift, Ordnung",
+    "de": "Regelung, Verfügung, Satzung, Vorschrift, Ordnung",
     "ru": "правило, порядки",
     "core": false
   },
@@ -6697,14 +6697,14 @@ const TERMS = [
   {
     "id": 955,
     "en": "reproof",
-    "de": "Tadel, Zurechweisung",
+    "de": "Tadel, Zurechtweisung",
     "ru": "порицание, упрёк",
     "core": false
   },
   {
     "id": 956,
     "en": "reprove, to",
-    "de": "tadlen, missbilligen",
+    "de": "tadeln, missbilligen",
     "ru": "порицать, упрекать",
     "core": false
   },
@@ -6732,7 +6732,7 @@ const TERMS = [
   {
     "id": 960,
     "en": "resurrection life",
-    "de": "Auerstehungsleben",
+    "de": "Auferstehungsleben",
     "ru": "жизнь воскресения",
     "core": true
   },
@@ -6942,7 +6942,7 @@ const TERMS = [
   {
     "id": 990,
     "en": "sanctify, to",
-    "de": "Heiligen",
+    "de": "heiligen",
     "ru": "освящать",
     "core": true
   },
@@ -6963,7 +6963,7 @@ const TERMS = [
   {
     "id": 993,
     "en": "satisfy, to",
-    "de": "zufriedenstellen, zufrienden machen",
+    "de": "zufriedenstellen, zufrieden machen",
     "ru": "удовлетворять, насыщать",
     "core": false
   },
@@ -6977,7 +6977,7 @@ const TERMS = [
   {
     "id": 995,
     "en": "saturation",
-    "de": "Dürchsättigung, Sättigung",
+    "de": "Durchsättigung, Sättigung",
     "ru": "пропитывание",
     "core": false
   },
@@ -7026,7 +7026,7 @@ const TERMS = [
   {
     "id": 1002,
     "en": "seal, to seal",
-    "de": "Versigelung; versiegeln",
+    "de": "Versiegelung; versiegeln",
     "ru": "печать, ставить, получать печать",
     "core": true
   },
@@ -7110,7 +7110,7 @@ const TERMS = [
   {
     "id": 1014,
     "en": "self-existing and ever-existing",
-    "de": "in Sich Selbst exitierend und immer existierend",
+    "de": "in Sich Selbst existierend und immer existierend",
     "ru": "самосущий и вечносущий",
     "core": true
   },
@@ -7145,7 +7145,7 @@ const TERMS = [
   {
     "id": 1019,
     "en": "sense of life",
-    "de": "das Empfindung des Leben",
+    "de": "die Empfindung des Lebens",
     "ru": "чувство жизни",
     "core": true
   },
@@ -7278,7 +7278,7 @@ const TERMS = [
   {
     "id": 1038,
     "en": "shekinah glory",
-    "de": "die Schkina-Herrlichkeit",
+    "de": "die Schechina-Herrlichkeit",
     "ru": "слава шехины",
     "core": true
   },
@@ -7298,7 +7298,7 @@ const TERMS = [
   },
   {
     "id": 1041,
-    "en": "shepherd the saint's, to",
+    "en": "shepherd the saints, to",
     "de": "die Heiligen weiden",
     "ru": "пасти [не пастырствовать] святых",
     "core": true
@@ -7404,7 +7404,7 @@ const TERMS = [
   {
     "id": 1056,
     "en": "singleness",
-    "de": "Sündhaftigkeit",
+    "de": "Einfachheit, Lauterkeit",
     "ru": "простота, искренность, прямота",
     "core": false
   },
@@ -7418,7 +7418,7 @@ const TERMS = [
   {
     "id": 1058,
     "en": "slander, to",
-    "de": "verleumnden",
+    "de": "verleumden",
     "ru": "клеветать, злословить",
     "core": false
   },
@@ -7452,8 +7452,8 @@ const TERMS = [
   },
   {
     "id": 1063,
-    "en": "soberminded",
-    "de": "besonne, nüchtern",
+    "en": "sober-minded",
+    "de": "besonnen, nüchtern",
     "ru": "здравомыслящий",
     "core": false
   },
@@ -7558,7 +7558,7 @@ const TERMS = [
   {
     "id": 1078,
     "en": "sovereignty",
-    "de": "Souveranität",
+    "de": "Souveränität",
     "ru": "всевластие",
     "core": true
   },
@@ -7650,7 +7650,7 @@ const TERMS = [
     "id": 1091,
     "en": "stadia",
     "de": "Stadien",
-    "ru": "стадии (мн. ч).",
+    "ru": "стадии",
     "core": true
   },
   {
@@ -7698,7 +7698,7 @@ const TERMS = [
   {
     "id": 1098,
     "en": "statute with judgments",
-    "de": "Satzungen mit Urteilspruch",
+    "de": "Satzungen mit Urteilsspruch",
     "ru": "устав с наказанием",
     "core": false
   },
@@ -7727,7 +7727,7 @@ const TERMS = [
     "id": 1102,
     "en": "stir up, to",
     "de": "entfachen, aufreizen, umrühren, aufwühlen",
-    "ru": "пробудить(ся), побудить(ся, возбудить(ся)",
+    "ru": "пробудить(ся), побудить(ся), возбудить(ся)",
     "core": true
   },
   {
@@ -7817,7 +7817,7 @@ const TERMS = [
   {
     "id": 1115,
     "en": "subjection",
-    "de": "Unterwerfung, Unterworfensein, Abhänigkeit",
+    "de": "Unterwerfung, Unterworfensein, Abhängigkeit",
     "ru": "подчинение",
     "core": true
   },
@@ -7844,7 +7844,7 @@ const TERMS = [
   },
   {
     "id": 1119,
-    "en": "substance; also see: being",
+    "en": "substance",
     "de": "Substanz, Sein",
     "ru": "субстанция, вещество, материал",
     "core": true
@@ -7859,7 +7859,7 @@ const TERMS = [
   {
     "id": 1121,
     "en": "substitute, to substitute",
-    "de": "Ersatz, Stellvertrehter; ersetzen",
+    "de": "Ersatz, Stellvertreter; ersetzen",
     "ru": "замена, заменять",
     "core": false
   },
@@ -7873,7 +7873,7 @@ const TERMS = [
   {
     "id": 1123,
     "en": "subtle",
-    "de": "leiden, erleiden",
+    "de": "listig, hinterlistig",
     "ru": "коварный, лукавый, хитрый",
     "core": false
   },
@@ -7965,13 +7965,13 @@ const TERMS = [
     "id": 1136,
     "en": "tabernacle; to tabernacle",
     "de": "Stiftshütte, stiftshütten",
-    "ru": "скиния, поставить скинию (Ин. 1:14), обитать в скинии (Отк. 21:3)",
+    "ru": "скиния, поставить скинию, обитать в скинии",
     "core": true
   },
   {
     "id": 1137,
     "en": "tablets (of the law)",
-    "de": "die Gesetztafeln",
+    "de": "die Gesetzestafeln",
     "ru": "скрижали (закона)",
     "core": true
   },
@@ -8084,7 +8084,7 @@ const TERMS = [
     "id": 1153,
     "en": "termination",
     "de": "Beendigung, Ende, Schluss, Abschluss",
-    "ru": "уничтожение, прекращение существования,",
+    "ru": "уничтожение, прекращение существования",
     "core": false
   },
   {
@@ -8202,7 +8202,7 @@ const TERMS = [
   {
     "id": 1170,
     "en": "Topheth",
-    "de": "Topeth",
+    "de": "Topheth",
     "ru": "Тофет",
     "core": false
   },
@@ -8280,7 +8280,7 @@ const TERMS = [
     "id": 1181,
     "en": "transform, to",
     "de": "umwandeln",
-    "ru": "преобразовывать (наст. вр. -- преобразовывает; буд. вр. -- преобразует)",
+    "ru": "преобразовывать",
     "core": true
   },
   {
@@ -8412,7 +8412,7 @@ const TERMS = [
   {
     "id": 1200,
     "en": "truth",
-    "de": "Wahrheit, treue, Echtheit, Richtigkeit",
+    "de": "Wahrheit, Treue, Echtheit, Richtigkeit",
     "ru": "истина",
     "core": true
   },
@@ -8495,7 +8495,7 @@ const TERMS = [
   },
   {
     "id": 1212,
-    "en": "under (Bro. Nee, ministry)",
+    "en": "under (ministry)",
     "de": "unter",
     "ru": "под руководством, слушать что-либо, учиться у кого-либо",
     "core": false
@@ -8559,7 +8559,7 @@ const TERMS = [
   {
     "id": 1221,
     "en": "unspeakable",
-    "de": "unausprechlich",
+    "de": "unaussprechlich",
     "ru": "неизреченный",
     "core": true
   },
@@ -8635,7 +8635,7 @@ const TERMS = [
   },
   {
     "id": 1232,
-    "en": "utesils (of the house of God)",
+    "en": "utensils (of the house of God)",
     "de": "die Geräte (des Hauses Gottes)",
     "ru": "сосуды (Божьего дома)",
     "core": false
@@ -8657,7 +8657,7 @@ const TERMS = [
   {
     "id": 1235,
     "en": "vain",
-    "de": "vergeblich, nutzlos, fuchtlos, leer, eitel",
+    "de": "vergeblich, nutzlos, fruchtlos, leer, eitel",
     "ru": "суетный, тщетный",
     "core": true
   },
@@ -8679,7 +8679,7 @@ const TERMS = [
     "id": 1238,
     "en": "vanquished foes, train of",
     "de": "besiegte Feinde",
-    "ru": "вереница поверженных врагов (Эф. 4:8)",
+    "ru": "вереница поверженных врагов",
     "core": true
   },
   {
@@ -8706,7 +8706,7 @@ const TERMS = [
   {
     "id": 1242,
     "en": "vindicate, to",
-    "de": "verteitigen, rechtfertigen, bestätigen",
+    "de": "verteidigen, rechtfertigen, bestätigen",
     "ru": "доказать правоту, оправдывать, защищать, отстаивать",
     "core": false
   },
@@ -8742,7 +8742,7 @@ const TERMS = [
     "id": 1247,
     "en": "vital",
     "de": "vital",
-    "ru": "жизенный, жизненно важный",
+    "ru": "жизненный, жизненно важный",
     "core": false
   },
   {
@@ -8944,16 +8944,23 @@ const TERMS = [
   {
     "id": 1276,
     "en": "zealous",
-    "de": "eigfrig",
+    "de": "eifrig",
     "ru": "ревностный",
     "core": true
   },
   {
     "id": 1277,
     "en": "Zinzendorf",
-    "de": "Zinsendorf",
+    "de": "Zinzendorf",
     "ru": "Цинцендорф",
     "core": false
+  },
+  {
+    "id": 1278,
+    "en": "altar of incense",
+    "de": "der Räucheraltar",
+    "ru": "жертвенник курения",
+    "core": true
   }
 ];
 

@@ -1,4 +1,12 @@
-function Footer() {
+function DownloadIcon() {
+  return (
+    <svg className="footer-install-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v12M7 10l5 5 5-5M5 20h14" />
+    </svg>
+  );
+}
+
+function Footer({ page }) {
   const { lang, setLang, t } = useI18n();
   const year = useFooterYear();
 
@@ -12,10 +20,20 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <div className="footer-install-row">
+          <a
+            className="footer-install"
+            href="install.html"
+            aria-current={page === "install" ? "page" : undefined}
+          >
+            <DownloadIcon />
+            {t("nav_install")}
+          </a>
+        </div>
         <div className="footer-grid">
           <div>
             <h4>{t("footer_about_title")}</h4>
-            <p style={{ fontSize: "0.9rem", color: "var(--paper-100)", maxWidth: "32ch" }}>
+            <p className="footer-about">
               {t("footer_about_body")}
             </p>
           </div>
@@ -36,7 +54,7 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <span>{t("footer_rights")}</span>
-          <span>&copy; {year} Ministry Books</span>
+          <span>&copy; {year} Terminology</span>
         </div>
       </div>
     </footer>

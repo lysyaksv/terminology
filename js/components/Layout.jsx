@@ -9,7 +9,7 @@ function Layout({ page, children }) {
       </a>
       <Header page={page} />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer page={page} />
     </LangContext.Provider>
   );
 }

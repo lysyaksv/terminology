@@ -34,9 +34,13 @@ const TextUtils = (function () {
     return s;
   }
 
+  // German Ä/Ö/Ü are filed under A/O/U, so the A–Z index shows every entry.
+  const GERMAN_UMLAUT_LETTER = { "Ä": "A", "Ö": "O", "Ü": "U" };
+
   function initialLetter(term, lang) {
     const s = sortableForm(term, lang);
-    return s.charAt(0).toUpperCase();
+    const letter = s.charAt(0).toUpperCase();
+    return (lang === "de" && GERMAN_UMLAUT_LETTER[letter]) || letter;
   }
 
   // Graduated size tier for long entries (common in German/Russian, which

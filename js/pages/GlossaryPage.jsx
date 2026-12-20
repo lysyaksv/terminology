@@ -38,7 +38,7 @@ function TermRow({ term, sourceLang, otherLangs, expanded, onToggle, audioReady 
       aria-expanded={expanded ? "true" : "false"}
       onClick={onToggle}
     >
-      <span className="term-source">
+      <span className={"term-source" + TextUtils.lengthTierClass(term[sourceLang])} lang={sourceLang}>
         {term[sourceLang]}
         {term.core && (
           <span className="core-star" title={t("filter_priority")}>
@@ -50,7 +50,7 @@ function TermRow({ term, sourceLang, otherLangs, expanded, onToggle, audioReady 
       <span className="term-reveal-hint">{t("glossary_reveal_hint")}</span>
       <div className="term-equivalents">
         {otherLangs.map((lang) => (
-          <span className="term-eq" key={lang}>
+          <span className={"term-eq" + TextUtils.lengthTierClass(term[lang])} key={lang} lang={lang}>
             <b>{lang.toUpperCase()}</b> {term[lang] || "—"}
             {term[lang] && <AudioButton id={term.id} lang={lang} ready={audioReady} />}
           </span>

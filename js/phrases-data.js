@@ -91,7 +91,7 @@ const PHRASES = [
     "num": 10,
     "en": "Lord, shine on us! Speak to us!",
     "de": "Herr, scheine auf uns! Sprich zu uns.",
-    "ru": "Господь, сияй на нас! Говорим нам!"
+    "ru": "Господь, сияй на нас! Говори нам!"
   },
   {
     "id": 11,
@@ -155,14 +155,14 @@ const PHRASES = [
     "num": 18,
     "en": "Lord, grow in us day by day!",
     "de": "Herr, wachse Tag für Tag in uns.",
-    "ru": "Господь, расти внас день за днём!"
+    "ru": "Господь, расти в нас день за днём!"
   },
   {
     "id": 19,
     "category": "General Exercise",
     "num": 19,
     "en": "Lord, show us Your heart’s desire!",
-    "de": "Herr, zeige uns Deinen Herzenswusch",
+    "de": "Herr, zeige uns Deinen Herzenswunsch",
     "ru": "Господь, покажи нам Своё сердечное желание!"
   },
   {
@@ -171,7 +171,7 @@ const PHRASES = [
     "num": 20,
     "en": "Lord, we seek Your leading! Lord, lead us!",
     "de": "Herr, wir suchen Deine Leitung! Herr, leite uns!",
-    "ru": "Господь, мы ищим Твоего водительства. Господь, веди нас!"
+    "ru": "Господь, мы ищем Твоего водительства. Господь, веди нас!"
   },
   {
     "id": 21,
@@ -265,7 +265,7 @@ const PHRASES = [
     "id": 32,
     "category": "Praising",
     "num": 7,
-    "en": "You are the life giving Spirit!",
+    "en": "You are the life-giving Spirit!",
     "de": "Du bist der lebengebende Geist.",
     "ru": "Ты животворящий Дух!"
   },
@@ -275,7 +275,7 @@ const PHRASES = [
     "num": 8,
     "en": "We know that You are now the Spirit dwelling in us.",
     "de": "Wir wissen, dass Du jetzt der Geist bist, der in uns wohnt.",
-    "ru": "Мы знаем, сейчас Ты Дух, обитающий в нас."
+    "ru": "Мы знаем, что сейчас Ты Дух, обитающий в нас."
   },
   {
     "id": 34,
@@ -283,7 +283,7 @@ const PHRASES = [
     "num": 9,
     "en": "Thank You for dying for us on the cross. Praise You for Your redemption.",
     "de": "Danke, dass Du am Kreuz für uns gestorben bist. Wir loben Dich für Deine Erlösung.",
-    "ru": "Мы благодарим Тебя, за то, что Ты умер за нас на кресте. Мы хвалим Тебя за Твоё искупление."
+    "ru": "Мы благодарим Тебя за то, что Ты умер за нас на кресте. Мы хвалим Тебя за Твоё искупление."
   },
   {
     "id": 35,
@@ -291,7 +291,7 @@ const PHRASES = [
     "num": 10,
     "en": "Thank You for saving us and dispensing Your life into us.",
     "de": "Danke, dass Du uns rettest und uns Dein Leben austeilst.",
-    "ru": "Мы благодарим Тебя за то, что Ты спасаешь нас и роздаёшь Свою жизнь в нас."
+    "ru": "Мы благодарим Тебя за то, что Ты спасаешь нас и раздаёшь Свою жизнь в нас."
   },
   {
     "id": 36,
@@ -363,7 +363,7 @@ const PHRASES = [
     "num": 19,
     "en": "Father, we worship You. We adore You.",
     "de": "Vater, wir beten Dich an. Wir verehren Dich.",
-    "ru": "Отец, мы покланяемся Тебе. Мы восхищаемся Тобой."
+    "ru": "Отец, мы поклоняемся Тебе. Мы восхищаемся Тобой."
   },
   {
     "id": 45,
@@ -371,15 +371,15 @@ const PHRASES = [
     "num": 20,
     "en": "You are the source of love, life and light.",
     "de": "Du bist die Quelle der Liebe, des Lebens und des Lichts.",
-    "ru": "Ты источник любви, света и жизни!"
+    "ru": "Ты источник любви, жизни и света!"
   },
   {
     "id": 46,
     "category": "Praising",
     "num": 21,
-    "en": "Thank You for giving us Your son that we can be Your many sons!",
+    "en": "Thank You for giving us Your Son that we can be Your many sons!",
     "de": "Danke, dass Du uns Deinen Sohn gegeben hast, damit wir Deine vielen Söhne sein können!",
-    "ru": "Благодарим Тебя за то, что Ты дал нам Своего Сына, чтобы были Твоими многими сыновьями!"
+    "ru": "Благодарим Тебя за то, что Ты дал нам Своего Сына, чтобы мы были Твоими многими сыновьями!"
   },
   {
     "id": 47,
@@ -427,7 +427,7 @@ const PHRASES = [
     "num": 2,
     "en": "Lord, we seek You in a genuine way!",
     "de": "Herr, wir suchen Dich auf echte Weise!",
-    "ru": "Господь, мы икренне ищем Тебя!"
+    "ru": "Господь, мы искренне ищем Тебя!"
   },
   {
     "id": 53,
@@ -498,7 +498,7 @@ const PHRASES = [
     "category": "Meeting",
     "num": 11,
     "en": "Break through in each one of us! Get through among us!",
-    "de": "Brich in einem jeden von uns durch! Kommt durch unter uns!",
+    "de": "Brich in einem jeden von uns durch! Komm durch unter uns!",
     "ru": "Прорвись в каждом из нас! Преодолей всё среди нас!"
   },
   {
@@ -619,7 +619,7 @@ const PHRASES = [
     "num": 1,
     "en": "Lord, have mercy on us that we can serve You.",
     "de": "Herr, sei uns barmherzig, dass wir Dir dienen können.",
-    "ru": "Господь, смилуйся над нами, чтобы мы могли служить тебе!"
+    "ru": "Господь, смилуйся над нами, чтобы мы могли служить Тебе!"
   },
   {
     "id": 77,
@@ -657,8 +657,8 @@ const PHRASES = [
     "id": 81,
     "category": "Service",
     "num": 6,
-    "en": "Thank You Lord for the process You went through, and now You have become the life giving Spirit.",
-    "de": "Danke, Herr, für alle Prozessschritte, durch die Du gegangen bist, und jetzt bist Du zum Leben gebenen Geist geworden.",
+    "en": "Thank You Lord for the process You went through, and now You have become the life-giving Spirit.",
+    "de": "Danke, Herr, für alle Prozessschritte, durch die Du gegangen bist, und jetzt bist Du zum lebengebenden Geist geworden.",
     "ru": "Мы благодарим Тебя, Господь, за все процессы, которые Ты прошёл и за то, что теперь Ты стал животворящим Духом."
   },
   {
@@ -667,7 +667,7 @@ const PHRASES = [
     "num": 7,
     "en": "We serve You in the mingled spirit and in the Body.",
     "de": "Wir dienen Dir im vermengten Geist und im Leib.",
-    "ru": "Мы служим Тебе в слитом Духе и в Теле."
+    "ru": "Мы служим Тебе в слитом духе и в Теле."
   },
   {
     "id": 83,
@@ -715,7 +715,7 @@ const PHRASES = [
     "num": 13,
     "en": "Lord, we want to know our real situation that we can confess to You in a genuine way.",
     "de": "Herr, wir wollen unsere wahre Situation kennen, damit wir Dir auf echte Weise bekennen können.",
-    "ru": "Господь, мы хотим видеть свою подлинную ситуацию, чтобы мы моги исповедоваться Тебе подлинным образом."
+    "ru": "Господь, мы хотим видеть свою подлинную ситуацию, чтобы мы могли исповедоваться Тебе подлинным образом."
   },
   {
     "id": 89,
@@ -771,7 +771,7 @@ const PHRASES = [
     "num": 20,
     "en": "Make us see the Body, know the Body, be conscious of the Body, care for the Body, and honor the Body.",
     "de": "Lass uns den Leib sehen, den Leib kennen, uns des Leibes bewusst sein, uns um den Leib kümmern und den Leib ehren.",
-    "ru": "Дай нам видеть Тело, знать Тело иметь ощущение Тела, заботиться о Теле и чтить Тело."
+    "ru": "Дай нам видеть Тело, знать Тело, иметь ощущение Тела, заботиться о Теле и чтить Тело."
   },
   {
     "id": 96,
@@ -785,8 +785,8 @@ const PHRASES = [
     "id": 97,
     "category": "Service",
     "num": 22,
-    "en": "Strengthen us to be real overcomes to keep all the principles of the Body.",
-    "de": "Stärke uns, damit wir wahre Überwinder sind, die die Prinzipien des Leibes einhalten.",
+    "en": "Strengthen us to be real overcomers to keep all the principles of the Body.",
+    "de": "Stärke uns, damit wir wahre Überwinder sind, die alle Prinzipien des Leibes einhalten.",
     "ru": "Укрепи нас, чтобы мы были настоящими победителями и соблюдали все принципы Тела."
   },
   {
@@ -795,7 +795,7 @@ const PHRASES = [
     "num": 23,
     "en": "We pray that God’s ordained way can be carried out in the church.",
     "de": "Wir beten, dass der von Gott verordnete Weg in der Gemeinde ausgeführt werden kann.",
-    "ru": "Мы молимся о том, чтобы предписанный Богом путь осуществлялся в церквях."
+    "ru": "Мы молимся о том, чтобы предписанный Богом путь осуществлялся в церкви."
   },
   {
     "id": 99,

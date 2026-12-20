@@ -10,9 +10,29 @@ function buildQueue(from, to, order) {
   return TextUtils.shuffle(pool);
 }
 
-function buildDistractors(term, to) {
-  const others = TERMS.filter((t2) => t2.id !== term.id && t2[to]);
-  const picks = TextUtils.shuffle(others).slice(0, 3).map((t2) => t2[to]);
+// Every right answer for this prompt: entries whose prompt reads the same
+// (e.g. one German word for two English entries) all count as correct.
+function rightAnswers(term, from, to) {
+  const prompt = TextUtils.normalize(term[from]);
+  return TERMS.filter((t2) => t2[from] && t2[to] && TextUtils.normalize(t2[from]) === prompt).map((t2) => t2[to]);
+}
+
+function isAnswerTyped(typed, term, from, to) {
+  return rightAnswers(term, from, to).some((answer) => TextUtils.isTypingCorrect(typed, answer));
+}
+
+// Three wrong options, never repeating each other or the answer, and never
+// another right answer for the same prompt.
+function buildDistractors(term, from, to) {
+  const seen = new Set(rightAnswers(term, from, to).map(TextUtils.normalize));
+  const picks = [];
+  for (const t2 of TextUtils.shuffle(TERMS.filter((x) => x.id !== term.id && x[to]))) {
+    const key = TextUtils.normalize(t2[to]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    picks.push(t2[to]);
+    if (picks.length === 3) break;
+  }
   return TextUtils.shuffle([term[to], ...picks]);
 }
 
@@ -82,10 +102,10 @@ function FlashcardMode({ term, from, to, audioReady, flipped, onFlip, onNext, on
     <React.Fragment>
       <div className={"flashcard" + (flipped ? " flipped" : "")} onClick={onFlip}>
         <div className="flashcard-inner">
-          <div className={frontClass}>
+          <div className={frontClass} lang={from}>
             {term[from]} <AudioButton id={term.id} lang={from} ready={audioReady} />
           </div>
-          <div className={backClass}>
+          <div className={backClass} lang={to}>
             {term[to]} <AudioButton id={term.id} lang={to} ready={audioReady} />
           </div>
         </div>
@@ -103,7 +123,7 @@ function FlashcardMode({ term, from, to, audioReady, flipped, onFlip, onNext, on
 
 function MultipleChoiceMode({ term, from, to, audioReady, answered, chosen, onAnswer, onNext, onBack, backDisabled }) {
   const { t } = useI18n();
-  const options = React.useMemo(() => buildDistractors(term, to), [term.id, to]);
+  const options = React.useMemo(() => buildDistractors(term, from, to), [term.id, from, to]);
   const promptClass = `stage-term${TextUtils.lengthTierClass(term[from])}`;
 
   return (
@@ -140,7 +160,7 @@ function TypingMode({ term, from, to, audioReady, answered, typedValue, onTypedC
   const { t } = useI18n();
   const inputRef = React.useRef(null);
   const promptClass = `stage-term${TextUtils.lengthTierClass(term[from])}`;
-  const isCorrect = answered ? TextUtils.isTypingCorrect(typedValue, term[to]) : null;
+  const isCorrect = answered ? isAnswerTyped(typedValue, term, from, to) : null;
 
   React.useEffect(() => {
     if (inputRef.current && !answered) inputRef.current.focus();
@@ -213,10 +233,10 @@ function PracticePage() {
       const t2 = queue[Number(key)];
       if (!t2) continue;
       if (mode === "multiple" && a.chosen === t2[to]) count++;
-      else if (mode === "typing" && TextUtils.isTypingCorrect(a.typedValue || "", t2[to])) count++;
+      else if (mode === "typing" && isAnswerTyped(a.typedValue || "", t2, from, to)) count++;
     }
     return count;
-  }, [answersByIndex, queue, to, mode]);
+  }, [answersByIndex, queue, from, to, mode]);
 
   function resetSession() {
     setIndex(0);

@@ -47,11 +47,11 @@ function PhrasePanes({ phrase, from, to }) {
       <div className="phrase-panes">
         <div className="phrase-pane source">
           <span className="phrase-pane-lang">{from.toUpperCase()}</span>
-          <p className={sourceClass}>{phrase[from]}</p>
+          <p className={sourceClass} lang={from}>{phrase[from]}</p>
         </div>
         <div className="phrase-pane target">
           <span className="phrase-pane-lang">{to.toUpperCase()}</span>
-          <p className={targetClass}>{phrase[to]}</p>
+          <p className={targetClass} lang={to}>{phrase[to]}</p>
         </div>
       </div>
     </React.Fragment>

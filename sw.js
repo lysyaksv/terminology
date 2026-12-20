@@ -1,7 +1,8 @@
 /* ==========================================================================
    Ministry Books Terminology — service worker (offline support)
 
-   Site files   network first, saved copy when offline
+   Site files   network first (always checked with the server), saved copy
+                when offline
    CDN scripts  saved on install, then cache first (versions are pinned)
    Fonts        cache first, saved on first use
    Audio clips  cache first, saved when first played
@@ -17,15 +18,16 @@
 // Other sites can share this origin (username.github.io), so every cache name
 // starts with our prefix and cleanup only touches caches that have it.
 const PREFIX = "mbt-";
-const SITE_CACHE = PREFIX + "site-v1";
+const SITE_CACHE = PREFIX + "site-v2";
 const CDN_CACHE = PREFIX + "cdn-v1";
-const AUDIO_CACHE = PREFIX + "audio-v1";
+const AUDIO_CACHE = PREFIX + "audio-v2";
 
 const SITE_FILES = [
   "index.html",
   "glossary.html",
   "practice.html",
   "phrases.html",
+  "install.html",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "css/style.css",
@@ -42,15 +44,16 @@ const SITE_FILES = [
   "js/components/Footer.jsx",
   "js/components/Layout.jsx",
   "js/components/AudioButton.jsx",
-  "js/components/InstallBanner.jsx",
   "js/pages/HomePage.jsx",
   "js/pages/GlossaryPage.jsx",
   "js/pages/PracticePage.jsx",
   "js/pages/PhrasesPage.jsx",
+  "js/pages/InstallPage.jsx",
   "js/entry-home.jsx",
   "js/entry-glossary.jsx",
   "js/entry-practice.jsx",
   "js/entry-phrases.jsx",
+  "js/entry-install.jsx",
   "audio/manifest.json",
 ];
 
@@ -128,7 +131,11 @@ async function siteFile(event, url) {
   const cache = await caches.open(SITE_CACHE);
   const key = savedName(url, event.request.mode === "navigate");
   try {
-    const res = await fetch(event.request);
+    // "no-cache": always ask the server whether the file has changed (a quick
+    // "not modified" answer if not). Without it the browser's own HTTP cache
+    // can hand back an older copy, so a new version would not show up after
+    // one reload on hosts that send no caching headers.
+    const res = await fetch(event.request, { cache: "no-cache" });
     if (res.status === 200 && !res.redirected) {
       event.waitUntil(cache.put(key, res.clone()).catch(() => {}));
     }

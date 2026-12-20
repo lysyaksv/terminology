@@ -10,7 +10,9 @@
 
 async function loadBabelScripts(urls) {
   for (const url of urls) {
-    const res = await fetch(url);
+    // "no-cache": check with the server each time, so a changed .jsx file is
+    // used after one reload even before the service worker is active.
+    const res = await fetch(url, { cache: "no-cache" });
     if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
     const source = await res.text();
     const { code } = Babel.transform(source, {
