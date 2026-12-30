@@ -205,11 +205,13 @@ function TypingMode({ term, from, to, audioReady, answered, typedValue, onTypedC
 }
 
 function PracticePage() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const audioReady = useAudioManifest();
 
-  const [from, setFrom] = React.useState("en");
-  const [to, setTo] = React.useState("de");
+  // Start from the interface language (German by default) into the next one
+  // in TO_LANG_ORDER: de → en, en → de, ru → de.
+  const [from, setFrom] = React.useState(lang);
+  const [to, setTo] = React.useState(() => TO_LANG_ORDER.find((l) => l !== lang));
   const [order, setOrder] = React.useState("shuffled");
   const [mode, setMode] = React.useState("flashcards");
   const [queueVersion, setQueueVersion] = React.useState(0);

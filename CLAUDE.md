@@ -17,6 +17,13 @@ in 4 categories, pre-generated audio (audio/manifest.json).
 ## Structure
 - Pages in js/pages/*.jsx, each wrapped by <Layout>, which provides language context.
 - Language: LangContext / useI18n; translations in js/i18n-data.js.
+- Default interface language is GERMAN (DEFAULT_LANG = "de" in js/hooks.js, also the
+  missing-text fallback). A saved choice (localStorage "mbt_lang" = en/de/ru) always wins;
+  no saved choice, an unknown value or blocked storage gives German. No browser-language
+  detection. Every page has <html lang="de"> and an inline head script that sets the saved
+  language. Practice and Phrases start from the interface language (de → en, en → de,
+  ru → de); Word List and Today's set start in it too. Language buttons stay DE · ENG · RU;
+  page <title> and meta description stay English.
 - Practice answers are stored per question index so Back/Next never double-counts.
 - Audio is in Word List and Practice only, not Phrases.
 - Length-tier CSS classes (len-md/lg/xl) change size only, never font family.

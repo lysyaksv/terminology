@@ -5,19 +5,24 @@
 
 const LangContext = React.createContext(null);
 
+// Interface language when the visitor has not chosen one (no browser detection).
+// The same "de" is in each page's <html lang> and its inline head script.
+const DEFAULT_LANG = "de";
+
 // Reads/writes the interface language, persisted the same way the vanilla
 // site did (localStorage key "mbt_lang"), and keeps <html lang="..."> in
 // sync. Call once at the top of the page tree; expose via LangContext so
 // any component can read {lang, setLang, t} with useI18n().
 function useLangState() {
-  // Storage can be unavailable (private mode, blocked): then the choice just
-  // isn't remembered, and the page still works.
+  // A saved choice ("en", "de" or "ru") always wins; without one the site is
+  // German (DEFAULT_LANG). Storage can be unavailable (private mode, blocked):
+  // then the choice just isn't remembered, and the page still works in German.
   const [lang, setLangState] = React.useState(() => {
     try {
       const saved = localStorage.getItem("mbt_lang");
-      return saved === "de" || saved === "ru" ? saved : "en";
+      return saved === "en" || saved === "de" || saved === "ru" ? saved : DEFAULT_LANG;
     } catch (e) {
-      return "en";
+      return DEFAULT_LANG;
     }
   });
 
@@ -35,7 +40,7 @@ function useLangState() {
   }, [lang]);
 
   const t = React.useCallback(
-    (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key,
+    (key) => (I18N[lang] && I18N[lang][key]) || I18N[DEFAULT_LANG][key] || key,
     [lang]
   );
 
