@@ -89,9 +89,11 @@ in 4 categories, pre-generated audio (audio/manifest.json).
   de_DE-kerstin-medium (CC0), Russian ru_RU-natasha-medium (CC BY 4.0). All three are
   fine-tuned from the base model hifi_tts_92, trained on NVIDIA's Hi-Fi Multi-Speaker
   English TTS Dataset (CC BY 4.0, openslr.org/109), so the About credits (about_credits)
-  must keep the Hi-Fi TTS line as well as natasha's. If a voice is ever replaced, read its
-  MODEL_CARD again (own dataset licence AND the model it was fine-tuned from) and update
-  the credits. Setup (temporary venv outside the repo) and download addresses are at the
+  must keep the Hi-Fi TTS line as well as natasha's. The licence and source links are part
+  of the credits: written in the i18n text as [text](https://address) and rendered as
+  links by AboutParagraph (AboutPage.jsx); keep them when the text changes. If a voice is
+  ever replaced, read its MODEL_CARD again (own dataset licence AND the model it was
+  fine-tuned from) and update the credits and links. Setup (temporary venv outside the repo) and download addresses are at the
   top of the script. The voice files (~63 MB each) are kept OUTSIDE the repo in
   ../terminology-notes/piper-voices/ and must never be committed.
 - One run regenerates every clip and audio/manifest.json from js/data.js (3,814 clips,
