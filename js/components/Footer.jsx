@@ -18,6 +18,7 @@ function Footer({ page }) {
     { key: "glossary", href: "glossary.html", i18n: "nav_glossary" },
     { key: "practice", href: "practice.html", i18n: "nav_practice" },
     { key: "phrases", href: "phrases.html", i18n: "nav_phrases" },
+    { key: "about", href: "about.html", i18n: "nav_about" },
   ];
 
   return (
@@ -47,7 +48,9 @@ function Footer({ page }) {
             <ul>
               {navLinks.map((link) => (
                 <li key={link.key}>
-                  <a href={link.href}>{t(link.i18n)}</a>
+                  <a href={link.href} aria-current={page === link.key ? "page" : undefined}>
+                    {t(link.i18n)}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -59,16 +62,7 @@ function Footer({ page }) {
         </div>
         <div className="footer-bottom">
           <span>{t("footer_rights")}</span>
-          <span>
-            &copy; {year} Terminology ·{" "}
-            <a
-              className="footer-about-link"
-              href="about.html"
-              aria-current={page === "about" ? "page" : undefined}
-            >
-              {t("nav_about")}
-            </a>
-          </span>
+          <span>&copy; {year} Terminology</span>
         </div>
       </div>
     </footer>

@@ -30,8 +30,11 @@ in 4 categories, pre-generated audio (audio/manifest.json).
 - No automatic translation: every page has <html translate="no"> and
   <meta name="google" content="notranslate">; <html lang> follows the interface language
   (inline script in each page's head on load, useLangState on every switch). New pages too.
-- Footer: "Install app" button (hidden when installed, see PWA) and, in the bottom line
-  after "© year Terminology", the link to about.html. Footer height must not change.
+- Footer: "Install app" button (hidden when installed, see PWA); the list of links ends
+  with About (about.html); the bottom line holds only "© year Terminology".
+- Phones (under 720 px): the menu button is filled cream with navy text, icon and
+  the word "Menu"/"Menü"/"Меню" (nav_menu), 44 px high, so it can't be mistaken for the
+  outlined language switch. It must fit beside the brand at 320 px; header height unchanged.
 - about.html (js/pages/AboutPage.jsx, js/entry-about.jsx): about_* keys in i18n-data.js;
   texts as given by the user (privacy, credits for the Piper voices and fonts). If voices,
   fonts or anything stored on the device change, the About texts must be checked.

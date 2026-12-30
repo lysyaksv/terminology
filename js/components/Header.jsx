@@ -37,14 +37,19 @@ function Header({ page }) {
             Terminology
           </span>
         </a>
+        {/* Phones only: a filled button with icon and word, so it cannot be
+            mistaken for the outlined language switch. Its name is the word. */}
         <button
+          type="button"
           className="nav-toggle"
           aria-expanded={navOpen ? "true" : "false"}
           aria-controls="main-nav"
-          aria-label="Toggle menu"
           onClick={() => setNavOpen((v) => !v)}
         >
-          ☰
+          <svg className="nav-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+            {navOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+          <span>{t("nav_menu")}</span>
         </button>
         <nav className={"main-nav" + (navOpen ? " open" : "")} id="main-nav">
           {navLinks.map((link) => (
