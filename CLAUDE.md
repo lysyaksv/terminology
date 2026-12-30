@@ -86,8 +86,12 @@ in 4 categories, pre-generated audio (audio/manifest.json).
 ## Audio
 - Clips are made by scripts/generate-audio.py with the speech engine Piper (piper-tts
   1.9.3, neural voices): English en_US-kathleen-medium (CC0, female, American), German
-  de_DE-kerstin-medium (CC0), Russian ru_RU-natasha-medium (CC BY 4.0: credit on
-  about.html). Setup (temporary venv outside the repo) and download addresses are at the
+  de_DE-kerstin-medium (CC0), Russian ru_RU-natasha-medium (CC BY 4.0). All three are
+  fine-tuned from the base model hifi_tts_92, trained on NVIDIA's Hi-Fi Multi-Speaker
+  English TTS Dataset (CC BY 4.0, openslr.org/109), so the About credits (about_credits)
+  must keep the Hi-Fi TTS line as well as natasha's. If a voice is ever replaced, read its
+  MODEL_CARD again (own dataset licence AND the model it was fine-tuned from) and update
+  the credits. Setup (temporary venv outside the repo) and download addresses are at the
   top of the script. The voice files (~63 MB each) are kept OUTSIDE the repo in
   ../terminology-notes/piper-voices/ and must never be committed.
 - One run regenerates every clip and audio/manifest.json from js/data.js (3,814 clips,
