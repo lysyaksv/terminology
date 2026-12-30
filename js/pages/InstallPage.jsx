@@ -24,22 +24,16 @@ function detectBrowser(ua = navigator.userAgent, touchPoints = navigator.maxTouc
 // The browser's install prompt (caught in pwa.js) and whether the app is
 // already installed; both can change while the page is open.
 function useInstallState() {
-  const read = () => ({ prompt: window.installPrompt, installed: isInstalledApp() });
-  const [state, setState] = React.useState(read);
+  const installed = useInstalledApp();
+  const [prompt, setPrompt] = React.useState(() => window.installPrompt);
 
   React.useEffect(() => {
-    const update = () => setState(read());
-    const standalone = window.matchMedia("(display-mode: standalone)");
-    update();
+    const update = () => setPrompt(window.installPrompt);
     window.addEventListener("mbt-install-change", update);
-    standalone.addEventListener("change", update);
-    return () => {
-      window.removeEventListener("mbt-install-change", update);
-      standalone.removeEventListener("change", update);
-    };
+    return () => window.removeEventListener("mbt-install-change", update);
   }, []);
 
-  return state;
+  return { prompt, installed };
 }
 
 function installKey(browser, part) {
@@ -87,9 +81,10 @@ function InstallPage() {
         <div className="section-head">
           <span className="kicker">{t("install_kicker")}</span>
           <h1>{t("install_title")}</h1>
-          <p>{t("install_lede")}</p>
+          {!installed && <p>{t("install_lede")}</p>}
         </div>
 
+        {/* Installed: one short line, no steps and no removal notes. */}
         {installed ? (
           <div className="install-panel">
             <p className="install-done">
@@ -97,54 +92,56 @@ function InstallPage() {
             </p>
           </div>
         ) : (
-          <div className="install-panel">
-            <h2 className="install-using">{t(installKey(browser, "using"))}</h2>
-            {prompt && (
-              <button type="button" className="btn btn-primary install-now" onClick={installNow}>
-                {t("install_now")}
-              </button>
-            )}
-            {notInstalled && (
-              <p className="install-fallback" role="status">{t("install_fallback")}</p>
-            )}
-            {hasSteps && <InstallSteps browser={browser} />}
-            {hasSteps && INSTALL_HINTS.includes(browser) && (
-              <p className="install-hint">{t(installKey(browser, "hint"))}</p>
-            )}
-            {browser === "firefox" && <p className="install-big-text">{t("install_firefox")}</p>}
-            {browser === "other" && <p className="install-big-text">{t("install_choose")}</p>}
-          </div>
-        )}
+          <>
+            <div className="install-panel">
+              <h2 className="install-using">{t(installKey(browser, "using"))}</h2>
+              {prompt && (
+                <button type="button" className="btn btn-primary install-now" onClick={installNow}>
+                  {t("install_now")}
+                </button>
+              )}
+              {notInstalled && (
+                <p className="install-fallback" role="status">{t("install_fallback")}</p>
+              )}
+              {hasSteps && <InstallSteps browser={browser} />}
+              {hasSteps && INSTALL_HINTS.includes(browser) && (
+                <p className="install-hint">{t(installKey(browser, "hint"))}</p>
+              )}
+              {browser === "firefox" && <p className="install-big-text">{t("install_firefox")}</p>}
+              {browser === "other" && <p className="install-big-text">{t("install_choose")}</p>}
+            </div>
 
-        <div className="install-panel">
-          <h2 className="install-using">{t("install_other_title")}</h2>
-          <div className="install-others">
-            {INSTALL_BROWSERS.filter((b) => b !== browser).map((b) => (
-              <div className="install-other" key={b}>
-                <h3>{t(installKey(b, "name"))}</h3>
-                <ol>
-                  {Array.from({ length: INSTALL_STEP_COUNT }, (_, i) => i + 1).map((n) => (
-                    <li key={n}>{t(installKey(b, n))}</li>
-                  ))}
-                </ol>
+            <div className="install-panel">
+              <h2 className="install-using">{t("install_other_title")}</h2>
+              <div className="install-others">
+                {INSTALL_BROWSERS.filter((b) => b !== browser).map((b) => (
+                  <div className="install-other" key={b}>
+                    <h3>{t(installKey(b, "name"))}</h3>
+                    <ol>
+                      {Array.from({ length: INSTALL_STEP_COUNT }, (_, i) => i + 1).map((n) => (
+                        <li key={n}>{t(installKey(b, n))}</li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          {browser !== "firefox" && <p className="install-firefox">{t("install_firefox")}</p>}
-        </div>
+              {browser !== "firefox" && <p className="install-firefox">{t("install_firefox")}</p>}
+            </div>
 
-        <div className="install-notes">
-          <div className="install-note">
-            <h3>{t("install_remove_title")}</h3>
-            <ul>
-              <li>{t("install_remove_mac")}</li>
-              <li>{t("install_remove_ios")}</li>
-              <li>{t("install_remove_android")}</li>
-              <li>{t("install_remove_desktop")}</li>
-            </ul>
-            <p>{t("install_old_address")}</p>
-          </div>
-        </div>
+            <div className="install-notes">
+              <div className="install-note">
+                <h3>{t("install_remove_title")}</h3>
+                <ul>
+                  <li>{t("install_remove_mac")}</li>
+                  <li>{t("install_remove_ios")}</li>
+                  <li>{t("install_remove_android")}</li>
+                  <li>{t("install_remove_desktop")}</li>
+                </ul>
+                <p>{t("install_old_address")}</p>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

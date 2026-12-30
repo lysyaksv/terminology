@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de" translate="no">
+<head>
+<meta charset="UTF-8" />
+<meta name="google" content="notranslate" />
+<script>
+  /* Interface language on <html> from the first moment (before the app starts):
+     the saved choice, otherwise German (the default, already in <html lang>).
+     The app keeps it up to date when the language is switched. */
+  try {
+    var savedLang = localStorage.getItem("mbt_lang");
+    if (savedLang === "en" || savedLang === "de" || savedLang === "ru") document.documentElement.lang = savedLang;
+  } catch (e) {}
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ministry Books Terminology — About</title>
+<meta name="description" content="About Ministry Books Terminology: how to use it, privacy and credits." />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#16233a" />
+<meta name="apple-mobile-web-app-title" content="Terminology" />
+<link rel="icon" type="image/png" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+</head>
+<body>
+<div id="root"></div>
+
+<script src="vendor/react-18.3.1/react.production.min.js"></script>
+<script src="vendor/react-dom-18.3.1/react-dom.production.min.js"></script>
+<script src="vendor/babel-standalone-7.25.6/babel.min.js"></script>
+
+<script src="js/i18n-data.js"></script>
+<script src="js/hooks.js"></script>
+<script src="js/babel-loader.js"></script>
+<script src="js/pwa.js"></script>
+
+<script>
+  loadBabelScripts([
+    "js/components/LangSwitch.jsx",
+    "js/components/Header.jsx",
+    "js/components/Footer.jsx",
+    "js/components/Layout.jsx",
+    "js/pages/AboutPage.jsx",
+    "js/entry-about.jsx"
+  ]).catch((err) => console.error("Failed to start the app:", err));
+</script>
+
+</body>
+</html>

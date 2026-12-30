@@ -9,27 +9,33 @@ function DownloadIcon() {
 function Footer({ page }) {
   const { lang, setLang, t } = useI18n();
   const year = useFooterYear();
+  // No "Install app" button inside the installed app, or once the browser has
+  // reported the install (pwa.js); install.html itself stays reachable.
+  const installed = useInstalledApp();
 
   const navLinks = [
     { key: "home", href: "index.html", i18n: "nav_home" },
     { key: "glossary", href: "glossary.html", i18n: "nav_glossary" },
     { key: "practice", href: "practice.html", i18n: "nav_practice" },
     { key: "phrases", href: "phrases.html", i18n: "nav_phrases" },
+    { key: "about", href: "about.html", i18n: "nav_about" },
   ];
 
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-install-row">
-          <a
-            className="footer-install"
-            href="install.html"
-            aria-current={page === "install" ? "page" : undefined}
-          >
-            <DownloadIcon />
-            {t("nav_install")}
-          </a>
-        </div>
+        {!installed && (
+          <div className="footer-install-row">
+            <a
+              className="footer-install"
+              href="install.html"
+              aria-current={page === "install" ? "page" : undefined}
+            >
+              <DownloadIcon />
+              {t("nav_install")}
+            </a>
+          </div>
+        )}
         <div className="footer-grid">
           <div>
             <h4>{t("footer_about_title")}</h4>
@@ -42,7 +48,9 @@ function Footer({ page }) {
             <ul>
               {navLinks.map((link) => (
                 <li key={link.key}>
-                  <a href={link.href}>{t(link.i18n)}</a>
+                  <a href={link.href} aria-current={page === link.key ? "page" : undefined}>
+                    {t(link.i18n)}
+                  </a>
                 </li>
               ))}
             </ul>

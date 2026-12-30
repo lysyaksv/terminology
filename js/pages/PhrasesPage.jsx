@@ -59,10 +59,12 @@ function PhrasePanes({ phrase, from, to }) {
 }
 
 function PhrasesPage() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
 
-  const [from, setFrom] = React.useState("en");
-  const [to, setTo] = React.useState("de");
+  // Start from the interface language (German by default) into the next one
+  // in TO_LANG_ORDER: de → en, en → de, ru → de.
+  const [from, setFrom] = React.useState(lang);
+  const [to, setTo] = React.useState(() => TO_LANG_ORDER.find((l) => l !== lang));
   const [category, setCategory] = React.useState("all");
   const [order, setOrder] = React.useState("shuffled");
   const [queueVersion, setQueueVersion] = React.useState(0);

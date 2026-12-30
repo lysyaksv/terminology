@@ -1,14 +1,17 @@
 /* ==========================================================================
    Ministry Books Terminology — service worker (offline support)
 
-   Site files   network first (always checked with the server), saved copy
-                when offline
-   CDN scripts  saved on install, then cache first (versions are pinned)
-   Fonts        cache first, saved on first use
-   Audio clips  cache first, saved when first played
+   Site files     network first (always checked with the server), saved copy
+                  when offline
+   Vendor files   React, ReactDOM, Babel (vendor/) and the fonts (fonts/): saved
+                  on install, then cache first (their versions do not change)
+   Audio clips    cache first, saved when first played
+
+   Everything comes from this site; the pages load nothing from other servers.
 
    When you add a page, script or .jsx file, add it to SITE_FILES.
-   When you change a CDN version in the HTML, change it in CDN_FILES too.
+   When you add or replace a file in vendor/ or fonts/, list it in VENDOR_FILES
+   and bump the number in VENDOR_CACHE.
    When you regenerate existing audio clips, bump the number in AUDIO_CACHE.
 
    All paths are relative, so this works at a domain root (Netlify) and in a
@@ -18,9 +21,11 @@
 // Other sites can share this origin (username.github.io), so every cache name
 // starts with our prefix and cleanup only touches caches that have it.
 const PREFIX = "mbt-";
-const SITE_CACHE = PREFIX + "site-v2";
-const CDN_CACHE = PREFIX + "cdn-v1";
-const AUDIO_CACHE = PREFIX + "audio-v2";
+// Old caches (e.g. "mbt-cdn-v1" from when React and the fonts came from other
+// servers) are removed when a new version of this file takes over.
+const SITE_CACHE = PREFIX + "site-v3";
+const VENDOR_CACHE = PREFIX + "vendor-v1";
+const AUDIO_CACHE = PREFIX + "audio-v3";
 
 const SITE_FILES = [
   "index.html",
@@ -28,6 +33,7 @@ const SITE_FILES = [
   "practice.html",
   "phrases.html",
   "install.html",
+  "about.html",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "css/style.css",
@@ -49,27 +55,37 @@ const SITE_FILES = [
   "js/pages/PracticePage.jsx",
   "js/pages/PhrasesPage.jsx",
   "js/pages/InstallPage.jsx",
+  "js/pages/AboutPage.jsx",
   "js/entry-home.jsx",
   "js/entry-glossary.jsx",
   "js/entry-practice.jsx",
   "js/entry-phrases.jsx",
   "js/entry-install.jsx",
+  "js/entry-about.jsx",
   "audio/manifest.json",
 ];
 
-const CDN_FILES = [
-  "https://unpkg.com/react@18.3.1/umd/react.production.min.js",
-  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js",
-  "https://unpkg.com/@babel/standalone@7.25.6/babel.min.js",
-];
+const FONT_FILES = [];
+for (const [font, weights] of [["pt-sans", [400, 700]], ["pt-serif", [400, 700]], ["jetbrains-mono", [500, 700]]]) {
+  for (const weight of weights) {
+    for (const subset of ["latin", "latin-ext", "cyrillic"]) {
+      FONT_FILES.push(`fonts/${font}-${subset}-${weight}-normal.woff2`);
+    }
+  }
+}
 
-const CDN_HOSTS = ["unpkg.com", "fonts.googleapis.com", "fonts.gstatic.com"];
+const VENDOR_FILES = [
+  "vendor/react-18.3.1/react.production.min.js",
+  "vendor/react-dom-18.3.1/react-dom.production.min.js",
+  "vendor/babel-standalone-7.25.6/babel.min.js",
+  ...FONT_FILES,
+];
 
 const SCOPE = new URL(self.registration.scope);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    Promise.all([saveSiteFiles(), saveCdnFiles()]).then(() => self.skipWaiting())
+    Promise.all([saveSiteFiles(), saveVendorFiles()]).then(() => self.skipWaiting())
   );
 });
 
@@ -82,12 +98,15 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin === SCOPE.origin && url.pathname.startsWith(SCOPE.pathname)) {
-    event.respondWith(
-      url.pathname.endsWith(".mp3") ? audioClip(request) : siteFile(event, url)
-    );
-  } else if (CDN_HOSTS.includes(url.hostname)) {
-    event.respondWith(cacheFirst(CDN_CACHE, request.url, { mode: "cors", credentials: "omit" }));
+  if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
+
+  const path = url.pathname.slice(SCOPE.pathname.length);
+  if (url.pathname.endsWith(".mp3")) {
+    event.respondWith(audioClip(request));
+  } else if (path.startsWith("vendor/") || path.startsWith("fonts/")) {
+    event.respondWith(cacheFirst(VENDOR_CACHE, url.origin + url.pathname));
+  } else {
+    event.respondWith(siteFile(event, url));
   }
 });
 
@@ -108,17 +127,21 @@ async function saveSiteFiles() {
   );
 }
 
-async function saveCdnFiles() {
-  const cache = await caches.open(CDN_CACHE);
+async function saveVendorFiles() {
+  const cache = await caches.open(VENDOR_CACHE);
   await Promise.all(
-    CDN_FILES.map(async (url) => {
-      if (!(await cache.match(url, { ignoreVary: true }))) await cache.add(url);
+    VENDOR_FILES.map(async (path) => {
+      const url = new URL(path, SCOPE).href;
+      if (await cache.match(url, { ignoreVary: true })) return;
+      const res = await fetch(url, { cache: "reload" });
+      if (!res.ok) throw new Error(`Could not save ${path}: ${res.status}`);
+      await cache.put(url, res);
     })
   );
 }
 
 async function removeOldCaches() {
-  const current = [SITE_CACHE, CDN_CACHE, AUDIO_CACHE];
+  const current = [SITE_CACHE, VENDOR_CACHE, AUDIO_CACHE];
   const names = await caches.keys();
   await Promise.all(
     names
@@ -157,12 +180,12 @@ function savedName(url, isPage) {
   return url.origin + path;
 }
 
-async function cacheFirst(cacheName, url, options) {
+async function cacheFirst(cacheName, url) {
   const cache = await caches.open(cacheName);
   const saved = await cache.match(url, { ignoreVary: true });
   if (saved) return saved;
 
-  const res = await fetch(url, options);
+  const res = await fetch(url);
   // Storage may be full; the file should still reach the page.
   if (res.status === 200) await cache.put(url, res.clone()).catch(() => {});
   return res;

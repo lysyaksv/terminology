@@ -2,7 +2,7 @@
    Ministry Books Terminology — JSX loader (framework-free)
    Fetches each listed file, transpiles it with Babel Standalone's JS API
    (explicit "classic" runtime — plain React.createElement calls using the
-   global `React` from the CDN script, no import resolution needed), and
+   global `React` from vendor/react-18.3.1, no import resolution needed), and
    evaluates it at global scope in order, so later files can reference
    components/functions defined by earlier ones — same mental model as a
    classic sequence of <script> tags.

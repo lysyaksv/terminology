@@ -5,12 +5,25 @@ in 4 categories, pre-generated audio (audio/manifest.json).
 
 ## Hard constraints
 - Static site only: no Node at runtime, no build step, no backend.
-- React 18 + Babel Standalone from CDN; js/babel-loader.js compiles .jsx in the browser.
+- React 18.3.1 + Babel Standalone 7.25.6 served from our own site (vendor/, from the npm
+  packages, with their MIT LICENSE files); js/babel-loader.js compiles .jsx in the browser.
+- Nothing is loaded from other servers: no CDN, no Google Fonts, no analytics, no cookies.
+  Fonts PT Sans/PT Serif (400, 700) and JetBrains Mono (500, 700), subsets latin,
+  latin-ext and cyrillic, woff2, are in fonts/ (from @fontsource, SIL OFL licence files
+  next to them) with @font-face rules at the top of css/style.css. A new script, font or
+  image must be put in the repo too. The About page's privacy text depends on this.
 - Run locally with: python3 -m http.server 8000 (opening index.html directly won't work).
 
 ## Structure
 - Pages in js/pages/*.jsx, each wrapped by <Layout>, which provides language context.
 - Language: LangContext / useI18n; translations in js/i18n-data.js.
+- Default interface language is GERMAN (DEFAULT_LANG = "de" in js/hooks.js, also the
+  missing-text fallback). A saved choice (localStorage "mbt_lang" = en/de/ru) always wins;
+  no saved choice, an unknown value or blocked storage gives German. No browser-language
+  detection. Every page has <html lang="de"> and an inline head script that sets the saved
+  language. Practice and Phrases start from the interface language (de → en, en → de,
+  ru → de); Word List and Today's set start in it too. Language buttons stay DE · ENG · RU;
+  page <title> and meta description stay English.
 - Practice answers are stored per question index so Back/Next never double-counts.
 - Audio is in Word List and Practice only, not Phrases.
 - Length-tier CSS classes (len-md/lg/xl) change size only, never font family.
@@ -24,6 +37,14 @@ in 4 categories, pre-generated audio (audio/manifest.json).
 - No automatic translation: every page has <html translate="no"> and
   <meta name="google" content="notranslate">; <html lang> follows the interface language
   (inline script in each page's head on load, useLangState on every switch). New pages too.
+- Footer: "Install app" button (hidden when installed, see PWA); the list of links ends
+  with About (about.html); the bottom line holds only "© year Terminology".
+- Phones (under 720 px): the menu button is filled cream with navy text, icon and
+  the word "Menu"/"Menü"/"Меню" (nav_menu), 44 px high, so it can't be mistaken for the
+  outlined language switch. It must fit beside the brand at 320 px; header height unchanged.
+- about.html (js/pages/AboutPage.jsx, js/entry-about.jsx): about_* keys in i18n-data.js;
+  texts as given by the user (privacy, credits for the Piper voices and fonts). If voices,
+  fonts or anything stored on the device change, the About texts must be checked.
 - Home "Today's set": the term is in the interface language, the other two languages are
   its translations; the same four short entries in every language (one card height).
 
@@ -50,19 +71,36 @@ in 4 categories, pre-generated audio (audio/manifest.json).
   removing the app per browser; the footer's "Install app" link on every page points to it.
   The browser's install prompt is caught in js/pwa.js (window.installPrompt) and used
   by the page's "Install now" button. Install texts are the install_* keys in i18n-data.js.
+- Installed state (isInstalledApp / useInstalledApp in js/pwa.js): display-mode standalone,
+  navigator.standalone (iPhone), or the appinstalled event, remembered in localStorage
+  "mbt_app_installed" (cleared again when the browser offers beforeinstallprompt, i.e.
+  the app was removed). Then the footer hides "Install app" and install.html shows only
+  "The app is installed. Open it from your home screen." (installed_already).
 - Removed a file from SITE_FILES (or need old copies cleared): bump SITE_CACHE in sw.js.
-- Changed CDN version: update CDN_FILES in sw.js as well as the HTML pages.
+- vendor/ and fonts/ are saved on install and served cache first (VENDOR_FILES, cache
+  VENDOR_CACHE). Added or replaced such a file: list it and bump VENDOR_CACHE. A new
+  library version goes in a new folder (vendor/<name>-<version>/) and all HTML pages.
+- Old caches with the mbt- prefix that are not current are deleted on activate.
 - Regenerated existing audio clips: bump the number in AUDIO_CACHE in sw.js.
 
 ## Audio
-- Clips are made by scripts/generate-audio.py (espeak-ng + ffmpeg from Python packages
-  in a temporary venv outside the repo; setup and usage are at the top of the script).
-  It regenerates every clip and audio/manifest.json from js/data.js in one run, so all
-  clips sound the same. Run it after changing term texts, then bump AUDIO_CACHE.
-- A clip reads only the first word or phrase of a field (rule in the script). Words
-  espeak-ng says wrongly get a fixed reading in SPOKEN_OVERRIDES (phoneme notation [[...]]).
-- Each clip is made in its own process, so the same text always gives the same file and a
-  rerun only changes clips whose text changed.
+- Clips are made by scripts/generate-audio.py with the speech engine Piper (piper-tts
+  1.9.3, neural voices): English en_US-kathleen-medium (CC0, female, American), German
+  de_DE-kerstin-medium (CC0), Russian ru_RU-natasha-medium (CC BY 4.0: credit on
+  about.html). Setup (temporary venv outside the repo) and download addresses are at the
+  top of the script. The voice files (~63 MB each) are kept OUTSIDE the repo in
+  ../terminology-notes/piper-voices/ and must never be committed.
+- One run regenerates every clip and audio/manifest.json from js/data.js (3,814 clips,
+  about 4 minutes with 4 workers). Run it after changing term texts, then bump AUDIO_CACHE.
+- Same text = same file: noise 0, one thread per voice; a rerun only changes clips whose
+  text changed. Every clip: silence trimmed, the same loudness (-20 LUFS, peaks below
+  -1 dBFS), 0.39 s silence at the end, mono 22,050 Hz 48 kbps MP3.
+- A clip reads only the first word or phrase of a field (rule in the script).
+- Pronunciation fixes: SPOKEN_OVERRIDES (per id/lang) and WORD_FIXES (per word, wherever
+  it occurs). German/English in Piper's phoneme notation [[IPA]]; Russian with a stress
+  mark (U+0301) or ё. Piper uses espeak-ng for pronunciation, so German compounds
+  (stress on the first part, break before -altar etc.) need fixes. Check a reading with
+  --phonemes --only <id>. Listening page old/new: ../terminology-notes/audio-check/.
 
 ## Netlify credits and deploy rules
 - Netlify Free plan: 300 credits a month, hard limit. When credits run out the site
